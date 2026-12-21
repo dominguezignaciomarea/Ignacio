@@ -10,3 +10,5 @@
 8. **Dato de Oxfam (2015).** Resuelto: verificado en el PDF original. Es correcto, pero se refiere a emisiones por consumo individual (64 % del total) con datos de 2007. Se corrigió el texto en pantalla. Pendiente opcional: buscar una fuente más reciente con la misma medición.
 9. **Licencia del audio generado por Piper.** Los datos de la voz son CC BY-SA 4.0; no está claro si la licencia alcanza al audio que genera el modelo. Mientras tanto se da crédito siempre.
 10. **Pronunciación de la voz sintética.** Resuelto: el usuario la escuchó y la aprobó; el error ("vico" por "rico") era de Whisper.
+11. **Cifras del carrusel "crisis del reciclado" (reel de @agustinagrasso).** Parcialmente resuelto (2026-12-21): "de 41 a 21" puntos verdes está verificado en la fuente primaria (AGCBA, Informe 12.25.02, obs. 6; período 2023→2024). Siguen **sin verificar** "más de 6.000 familias" (un documento del GCBA de 2022 hablaría de 6.613 recuperadores urbanos, nivel C, no leído completo) y los dichos de Jorge Macri.
+12. **"Auditoría porteña" en la voz de la práctica 04.** Whisper la transcribe "Portela". Falta confirmarlo de oído.

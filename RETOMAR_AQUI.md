@@ -45,7 +45,7 @@ Comprobación rápida: buscar `mcp__Canva__get-design`. Si devuelve "No matching
 
 ## Proyecto D — Aprender a crear y editar videos
 
-**Estado: 6 de 8 videos procesados; 3 prácticas con nivel A (subtítulo cinético; Pictogram Motion; audio con voz, música en el beat, ducking y −14 LUFS); `video/conocimiento/PLAYBOOK.md` v1. Videos 02 y 04 bloqueados: superan los 10 MB del conector de Drive y el usuario no puede comprimirlos.**
+**Estado: 6 de 8 videos procesados; 3 prácticas con nivel A (subtítulo cinético; Pictogram Motion; audio con voz, música en el beat, ducking y −14 LUFS); `video/conocimiento/PLAYBOOK.md` v1.1. Primer video UTE AMBIENTE en borrador: `video/practicas/04_ute_ambiente_puntos_verdes/` ("Puntos verdes: de 41 a 21", 27,5 s, con datos de la Auditoría de la Ciudad) — espera la devolución del usuario. Videos 02 y 04 bloqueados: superan los 10 MB del conector de Drive y el usuario no puede comprimirlos.**
 
 - Protocolo: **`video/PROMPT_aprender_a_crear_videos.md`** (también como skill `/aprender-de-video`).
 - Videos de referencia y estado: **`video/referencias/INDICE.md`** (8 reels en Drive, carpeta `1PO4kQOqNK193GpFjTFYynnYipnWKxg39`).
@@ -54,4 +54,4 @@ Comprobación rápida: buscar `mcp__Canva__get-design`. Si devuelve "No matching
 
 - Preparar el entorno en una sesión nueva: `bash video/setup_entorno_video.sh`.
 
-Próximos pasos: (1) devolución del usuario sobre la práctica 02 como video piloto; (2) buscar una fuente más reciente para el dato (opcional); (3) videos 02 y 04, solo si el usuario autoriza compartirlos con enlace.
+Próximos pasos: (0) devolución del usuario sobre el video UTE AMBIENTE (práctica 04): voz sintética o humana, fotos reales, texto de la publicación; (1) devolución del usuario sobre la práctica 02 como video piloto; (2) buscar una fuente más reciente para el dato (opcional); (3) videos 02 y 04, solo si el usuario autoriza compartirlos con enlace.

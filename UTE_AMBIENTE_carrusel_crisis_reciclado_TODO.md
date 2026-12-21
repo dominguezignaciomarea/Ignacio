@@ -123,3 +123,8 @@ Nota: el formato de URL que funciona para Drive es `https://lh3.googleuserconten
 - Confirmar con `get-design-pages` que las 7 piezas tienen el contenido correcto.
 - Confirmar que las 7 piezas están dentro de la carpeta AMBIENTE (`FAFG4tqJkw8`) con `list-folder-items`.
 - Borrar o avisar sobre el archivo de prueba redundante `DAHMwvyNQnw` (copia de portada vieja, no se usa).
+
+## Verificación de datos (agregado 2026-12-21)
+- **"De 41 a 21" puntos verdes: verificado.** Fuente primaria: Auditoría General de la Ciudad, Informe Ejecutivo 12.25.02 "Reciclado Urbano" (agosto de 2026), observación 6: de 41 en 2023 a 21 en 2024 (−48,8 %), con las comunas 12 y 14 en −66,7 % y la 13 en −60 %. Conviene citarla en la placa 2 en lugar del reel.
+- **"Más de 6.000 familias" y los dichos de Jorge Macri: sin verificar.** Ver `video/conocimiento/dudas_y_contradicciones.md`, punto 11.
+- Con estos datos se hizo un reel: `video/practicas/04_ute_ambiente_puntos_verdes/`.

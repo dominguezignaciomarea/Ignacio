@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="node_modules/gsap/dist/gsap.min.js"></script>
+    <style>
+      /* Práctica 04 — primer video UTE AMBIENTE: "Puntos verdes: de 41 a 21".
+         Sistema visual = carrusel 4:5 de UTE AMBIENTE llevado a 9:16 (fondo negro, títulos a la derecha,
+         Red Hat Display Black + Poppins, Verde Hoja, papel rasgado, 5 puntos de paginación, logo al pie).
+         Datos: AGCBA, Informe Ejecutivo 12.25.02 "Reciclado Urbano" (26/08/2026), período 2024.
+         Tiempos atados a la voz (marcas por palabra de faster-whisper). 120 BPM, cortes en el beat, 24 fps. */
+      @font-face { font-family: "RHD"; font-weight: 900; src: url(node_modules/@fontsource/red-hat-display/files/red-hat-display-latin-900-normal.woff2); }
+      @font-face { font-family: "POP"; font-weight: 700; src: url(node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2); }
+      @font-face { font-family: "POP"; font-weight: 500; src: url(node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2); }
+      :root {
+        --hoja: #4BAE4F; --hoja82: #3d8f41; --cielo: #29ABE2; --bosque: #1B5E20; --arena: #F1F8E9;
+        --negro: #000; --blanco: #fff; --gris: #bfbebb; --apagado: #3a3b3f; --track: #17181a;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--negro); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: var(--blanco); font-family: "POP", sans-serif; }
+      .card { position: absolute; inset: 0; overflow: hidden; background: var(--negro); }
+      /* zona segura de Reels: texto clave entre y≈150 y y≈1200; abajo y a la derecha quedan la leyenda y los íconos */
+      .block { position: absolute; left: 72px; right: 72px; }
+      .mask { overflow: hidden; display: block; }
+      .mask > span { display: block; white-space: nowrap; }
+      .t { font-family: "RHD"; font-weight: 900; text-transform: uppercase; line-height: 1.0; letter-spacing: -0.01em; text-align: right; }
+      .kicker { font-weight: 700; font-size: 30px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gris); }
+      .dots { position: absolute; top: 96px; right: 72px; display: flex; gap: 14px; }
+      .dots i { width: 18px; height: 18px; border-radius: 50%; background: var(--apagado); display: block; }
+      .dots i.on { background: var(--gris); }
+      .verde { position: absolute; left: 0; right: 0; top: 0; background: var(--hoja82);
+               background-image: radial-gradient(rgba(0,0,0,.14) 2.2px, transparent 2.8px); background-size: 24px 24px; }
+      .torn { position: absolute; left: 0; width: 1080px; display: block; }
+      .chip { font-weight: 500; font-size: 26px; line-height: 1.35; color: var(--gris); }
+      .grid41 { position: absolute; left: 100px; top: 930px; display: grid; grid-template-columns: repeat(7, 100px); gap: 30px 26px; }
+      .pv { width: 100px; height: 100px; border-radius: 50%; background: var(--hoja); position: relative; }
+      .pv b { position: absolute; inset: 30%; border-radius: 50%; background: var(--negro); opacity: .9; }
+      .num { font-family: "RHD"; font-weight: 900; font-size: 300px; line-height: 0.86; letter-spacing: -0.04em; }
+      .yr { font-weight: 700; font-size: 40px; color: var(--gris); letter-spacing: 0.06em; }
+      .bar { display: grid; grid-template-columns: 250px 1fr 210px; align-items: center; gap: 20px; height: 110px; }
+      .bar .lab { font-weight: 700; font-size: 40px; }
+      .bar .trk { height: 56px; background: var(--track); border-radius: 28px; overflow: hidden; }
+      .bar .fill { height: 100%; width: 0%; border-radius: 28px; }
+      .bar .val { font-family: "RHD"; font-weight: 900; font-size: 64px; text-align: right; }
+      .meta { position: relative; height: 110px; background: var(--track); border-radius: 18px; overflow: hidden; }
+      .meta .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: var(--hoja); }
+      .meta .end { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); font-weight: 700; font-size: 34px; color: var(--gris); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27.5" data-width="1080" data-height="1920">
+
+      <!-- 01 · GANCHO (voz 0.4 s) -->
+      <section class="card clip" id="c1" data-start="0" data-duration="4.5" data-track-index="0">
+        <div class="verde" id="v1" style="height:604px"></div>
+        <svg class="torn" id="torn1" style="top:600px" height="80" viewBox="0 0 1080 80"></svg>
+        <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        <div class="block" style="top:96px"><div class="kicker" style="color:#000">UTE AMBIENTE · Reciclado en CABA</div></div>
+        <div class="block" style="top:250px;color:#000">
+          <span class="mask"><span class="t fit" id="c1a" style="font-size:150px">En solo</span></span>
+          <span class="mask"><span class="t fit" id="c1b" style="font-size:150px">un año</span></span>
+        </div>
+        <div class="block" style="top:740px">
+          <span class="mask"><span class="t fit" id="c1c" style="font-size:118px">La Ciudad</span></span>
+          <span class="mask"><span class="t fit" id="c1d" style="font-size:118px">eliminó casi</span></span>
+          <span class="mask"><span class="t fit" id="c1e" style="font-size:118px;color:var(--hoja)">la mitad</span></span>
+          <span class="mask"><span class="t fit" id="c1f" style="font-size:118px">de sus puntos</span></span>
+          <span class="mask"><span class="t fit" id="c1g" style="font-size:118px">verdes</span></span>
+        </div>
+      </section>
+
+      <!-- 02 · 41 → 21 (voz 4.9 s) -->
+      <section class="card clip" id="c2" data-start="4.5" data-duration="6.5" data-track-index="1">
+        <div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="block" style="top:96px"><div class="kicker">Auditoría de la Ciudad · 2024</div></div>
+        <div class="block" style="top:200px">
+          <span class="mask"><span class="t fit" id="c2a" style="font-size:112px">Lo verificó</span></span>
+          <span class="mask"><span class="t fit" id="c2b" style="font-size:112px">la Auditoría</span></span>
+        </div>
+        <div class="block" style="top:500px;display:flex;justify-content:space-between;align-items:flex-end">
+          <div id="n41"><div class="num">41</div><div class="yr">PUNTOS VERDES · 2023</div></div>
+          <div id="n21" style="text-align:right"><div class="num" style="color:var(--hoja)">21</div><div class="yr">2024</div></div>
+        </div>
+        <div class="grid41" id="g41"></div>
+        <div class="block" style="top:1700px;right:200px"><div class="chip" id="c2chip">Fuente: Auditoría General de la Ciudad de Buenos Aires, Informe 12.25.02 «Reciclado Urbano» (2026).</div></div>
+      </section>
+
+      <!-- 03 · NO FUE PAREJO (voz 11.4 s) -->
+      <section class="card clip" id="c3" data-start="11" data-duration="4.5" data-track-index="2">
+        <div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+        <div class="block" style="top:96px"><div class="kicker">Por comuna · 2023 → 2024</div></div>
+        <div class="block" style="top:200px">
+          <span class="mask"><span class="t fit" id="c3a" style="font-size:150px">No fue</span></span>
+          <span class="mask"><span class="t fit" id="c3b" style="font-size:150px;color:var(--cielo)">parejo</span></span>
+        </div>
+        <div class="block" style="top:600px" id="bars">
+          <div class="bar" id="b12"><div class="lab">Comuna 12</div><div class="trk"><div class="fill" style="background:var(--cielo)"></div></div><div class="val">−67 %</div></div>
+          <div class="bar" id="b14"><div class="lab">Comuna 14</div><div class="trk"><div class="fill" style="background:var(--cielo)"></div></div><div class="val">−67 %</div></div>
+          <div class="bar" id="b13"><div class="lab">Comuna 13</div><div class="trk"><div class="fill" style="background:var(--cielo)"></div></div><div class="val">−60 %</div></div>
+          <div class="bar" id="bc"><div class="lab" style="color:var(--gris)">Ciudad</div><div class="trk"><div class="fill" style="background:var(--gris)"></div></div><div class="val" style="color:var(--gris)">−49 %</div></div>
+        </div>
+        <div class="block" style="top:1150px;display:flex;align-items:center;gap:26px" id="trio">
+          <div class="pv" style="width:120px;height:120px"><b></b></div>
+          <div class="pv" style="width:120px;height:120px"><b></b></div>
+          <div class="pv" style="width:120px;height:120px"><b></b></div>
+          <div class="t" id="c3c" style="font-size:72px;text-align:left;margin-left:20px">2 de cada 3</div>
+        </div>
+      </section>
+
+      <!-- 04 · UN TERCIO DE LA META (voz 15.9 s) -->
+      <section class="card clip" id="c4" data-start="15.5" data-duration="5" data-track-index="3">
+        <div class="dots"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+        <div class="block" style="top:96px"><div class="kicker">Meta de reciclado · 2024</div></div>
+        <div class="block" style="top:200px">
+          <span class="mask"><span class="t fit" id="c4a" style="font-size:150px">Un tercio</span></span>
+          <span class="mask"><span class="t fit" id="c4b" style="font-size:150px">de la meta</span></span>
+        </div>
+        <div class="block" style="top:560px"><div class="num" id="c4n" style="color:var(--hoja);font-size:320px">33 %</div></div>
+        <div class="block" style="top:880px">
+          <div class="meta" id="meta"><div class="fill"></div><div class="end">META 166.482 t</div></div>
+          <div class="yr" id="c4e" style="margin-top:22px;color:var(--blanco)">EJECUTADO: 55.796 t</div>
+        </div>
+        <div class="block" style="top:1180px;right:200px"><div class="chip" id="c4f" style="font-size:34px">La Ciudad atribuye parte del desvío al incendio del centro de reciclado de Barracas. La Auditoría concluye que las causas lo exceden.</div></div>
+      </section>
+
+      <!-- 05 · CIERRE (voz 20.9 s) -->
+      <section class="card clip" id="c5" data-start="20.5" data-duration="7" data-track-index="4">
+        <div class="dots"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+        <div class="block" style="top:170px">
+          <span class="mask"><span class="t fit" id="c5a" style="font-size:104px">Defender los</span></span>
+          <span class="mask"><span class="t fit" id="c5b" style="font-size:104px;color:var(--hoja)">puntos verdes</span></span>
+          <span class="mask"><span class="t fit" id="c5c" style="font-size:104px">es defender</span></span>
+          <span class="mask"><span class="t fit" id="c5d" style="font-size:104px">el trabajo de</span></span>
+          <span class="mask"><span class="t fit" id="c5e" style="font-size:104px;color:var(--cielo)">recuperadores</span></span>
+          <span class="mask"><span class="t fit" id="c5f" style="font-size:104px;color:var(--cielo)">urbanos y</span></span>
+          <span class="mask"><span class="t fit" id="c5g" style="font-size:104px;color:var(--cielo)">cooperativas</span></span>
+        </div>
+        <div id="pie" style="position:absolute;left:0;right:0;top:1060px;bottom:0">
+          <svg class="torn" id="torn5" style="top:0" height="80" viewBox="0 0 1080 80"></svg>
+          <div style="position:absolute;left:0;right:0;top:70px;bottom:0;background:var(--arena)"></div>
+          <div style="position:absolute;left:72px;right:72px;top:120px">
+            <span class="mask"><span class="t fit" id="c5h" style="font-size:96px;color:var(--bosque)">y nuestro ambiente</span></span>
+          </div>
+          <img id="logo" src="assets/logo_ute_ambiente.png" style="position:absolute;left:375px;top:280px;width:330px" />
+          <div id="handle" style="position:absolute;left:0;right:0;top:660px;text-align:center;font-weight:700;font-size:44px;color:var(--bosque)">@ute.ambiente</div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      // ---------- ajuste de líneas: achica la fuente hasta que la línea entre en su caja ----------
+      document.querySelectorAll(".fit").forEach((el) => {
+        const max = el.parentElement.clientWidth;
+        let s = parseFloat(el.style.fontSize);
+        el.style.display = "inline-block";
+        while (el.scrollWidth > max && s > 40) { s -= 2; el.style.fontSize = s + "px"; }
+        el.style.display = "block";
+      });
+
+      // ---------- papel rasgado: borde dentado pseudoaleatorio ----------
+      function rng(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+      function torn(id, seed, color, edgeOnTop) {
+        const r = rng(seed); let x = 0, pts = [];
+        while (x < 1080) { pts.push([x, 40 + (r() - 0.5) * 30 + (r() < 0.15 ? (r() - 0.5) * 40 : 0)]); x += 10 + r() * 26; }
+        pts.push([1080, 40]);
+        const edge = pts.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" L");
+        const d = edgeOnTop ? "M0,80 L" + edge + " L1080,80 Z" : "M0,0 L" + edge + " L1080,0 Z";
+        document.getElementById(id).innerHTML = '<path d="' + d + '" fill="' + color + '"/>';
+      }
+      torn("torn1", 5, "#3d8f41", false);  // borde inferior del bloque verde
+      torn("torn5", 9, "#F1F8E9", true);   // borde superior del pie arena
+
+      // ---------- 41 puntos verdes; 20 se apagan (elección pseudoaleatoria fija) ----------
+      const g = document.getElementById("g41");
+      for (let i = 0; i < 41; i++) g.innerHTML += '<div class="pv"><b></b></div>';
+      const pvs = Array.from(g.children);
+      const r = rng(23), idx = pvs.map((_, i) => i).sort(() => r() - 0.5).slice(0, 20).sort((a, b) => a - b);
+      const off = idx.map((i) => pvs[i]);
+
+      // ---------- línea de tiempo ----------
+      const tl = gsap.timeline({ paused: true });
+      const up = (sel, t, d = 0.35) => tl.fromTo(sel, { yPercent: 110 }, { yPercent: 0, duration: d, ease: "expo.out" }, t);
+      // 01 · "En solo un año" 0.4 · "la Ciudad" 1.50 · "eliminó casi" 1.70 · "la mitad" 2.52 · "de sus puntos verdes" 2.92
+      tl.fromTo("#v1", { backgroundPosition: "0px 0px" }, { backgroundPosition: "0px 96px", duration: 4.5, ease: "none" }, 0);
+      up("#c1a", 0.4); up("#c1b", 0.75); up("#c1c", 1.5); up("#c1d", 1.7); up("#c1e", 2.5); up("#c1f", 2.92); up("#c1g", 3.08);
+      tl.fromTo("#c1e", { scale: 1 }, { scale: 1.06, transformOrigin: "100% 50%", duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out" }, 2.6);
+      // 02 · "Lo verificó" 4.78 · "la auditoría" 5.46 · "41" 6.80 · "2023" 7.62 · "21" 8.76 · "2024" 9.26
+      up("#c2a", 4.78); up("#c2b", 5.46);
+      tl.from("#n41", { opacity: 0, y: 40, duration: 0.3, ease: "expo.out" }, 6.8);
+      tl.from(pvs, { scale: 0, duration: 0.25, stagger: 0.018, ease: "back.out(2)" }, 6.8);
+      tl.from("#n21", { opacity: 0, y: 40, duration: 0.3, ease: "expo.out" }, 8.76);
+      tl.to("#n41", { opacity: 0.45, duration: 0.3 }, 8.76);
+      tl.to(off, { backgroundColor: "#3a3b3f", scale: 0.82, duration: 0.25, stagger: 0.02, ease: "power2.out" }, 8.76);
+      tl.from("#c2chip", { opacity: 0, duration: 0.4 }, 7.2);
+      // 03 · "No fue parejo" 11.22 · "comunas" 12.56 · "12" 12.92 · "14" 13.30 · "cerraron" 13.56 · "dos de cada tres" 14.26
+      up("#c3a", 11.22); up("#c3b", 11.6);
+      tl.from("#bars .bar", { opacity: 0, x: -30, duration: 0.25, stagger: 0.08, ease: "expo.out" }, 12.4);
+      tl.to("#b12 .fill", { width: "66.7%", duration: 0.45, ease: "power3.out" }, 12.92);
+      tl.to("#b14 .fill", { width: "66.7%", duration: 0.45, ease: "power3.out" }, 13.3);
+      tl.to("#b13 .fill", { width: "60%", duration: 0.45, ease: "power3.out" }, 13.56);
+      tl.to("#bc .fill", { width: "48.8%", duration: 0.45, ease: "power3.out" }, 13.75);
+      tl.from("#trio", { opacity: 0, duration: 0.2 }, 14.1);
+      tl.to("#trio .pv:nth-child(1), #trio .pv:nth-child(2)", { backgroundColor: "#3a3b3f", scale: 0.85, duration: 0.25, stagger: 0.12 }, 14.26);
+      // 04 · "Ese año" 15.86 · "programa" 16.54 · "cumplió" 17.94 · "apenas" 18.48 · "tercio" 19.00 · "meta" 19.56
+      up("#c4a", 15.86); up("#c4b", 16.2);
+      tl.from("#meta", { opacity: 0, duration: 0.3 }, 16.54);
+      tl.to("#meta .fill", { width: "33.5%", duration: 1.0, ease: "power2.inOut" }, 17.94);
+      tl.from("#c4e", { opacity: 0, duration: 0.3 }, 18.5);
+      tl.from("#c4n", { opacity: 0, scale: 0.85, transformOrigin: "0% 100%", duration: 0.35, ease: "back.out(2)" }, 19.0);
+      tl.from("#c4f", { opacity: 0, duration: 0.4 }, 16.9);
+      // 05 · "Defender" 20.86 · "puntos verdes" 21.44 · "es defender" 22.18 · "el trabajo" 22.70 · "recuperadores" 23.32
+      //      "urbanos y" 23.84 · "cooperativas" 24.48 · "y nuestro ambiente" 25.02/25.50
+      up("#c5a", 20.86); up("#c5b", 21.44); up("#c5c", 22.18); up("#c5d", 22.7); up("#c5e", 23.32); up("#c5f", 23.84); up("#c5g", 24.48);
+      tl.from("#pie", { yPercent: 100, duration: 0.5, ease: "expo.out" }, 24.9);
+      up("#c5h", 25.3);
+      tl.from("#logo", { opacity: 0, scale: 0.9, duration: 0.4, ease: "back.out(1.6)" }, 25.9);
+      tl.from("#handle", { opacity: 0, duration: 0.3 }, 26.2);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
