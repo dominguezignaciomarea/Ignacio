@@ -20,6 +20,14 @@ Cada técnica con su fuente (ficha), su nivel de evidencia y cómo se hace acá.
 | Demo dentro del reel | Mostrar el comando y su resultado, no solo hablar | 05, 07 | observado |
 | Mismo sujeto, estilo variable | Para comparar estilos aislando la variable | 03 | observado |
 
+## Ritmo por tempo (práctica 02)
+| Técnica | Cómo | Fuente | Nivel |
+|---|---|---|---|
+| Cortes en el beat | Tempo fijo (120 BPM): cada aparición en múltiplos de 0,5 s | STYLE.md Pictogram Motion | **A** |
+| Texto que sube desde una máscara | Contenedor `overflow:hidden` + `yPercent 110→0`, `expo.out`; la segunda línea 0,08 s después | STYLE.md Pictogram Motion | **A** |
+| HUD con progreso | Texto monoespaciado en las esquinas + N marcas (la actual alta, las vistas atenuadas) | STYLE.md Pictogram Motion | **A** |
+| Dato como pictograma | 10 personas = 10 partes iguales; 10 círculos = 10 % de emisiones cada uno | práctica 02 | **A** |
+
 ## Formatos explicativos (reutilizables como skills propias)
 "Qué pasa si" en 3D · minimalista con datos · monigotes de palitos · despiece isométrico con rótulos · mapa 3D con ruta animada · gráfico de barras que crece con datos reales (07). Pizarra, acuarela, papel recortado y más (03, 08).
 

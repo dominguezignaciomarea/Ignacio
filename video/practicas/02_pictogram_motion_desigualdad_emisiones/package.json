@@ -1,0 +1,7 @@
+{
+  "name": "p02-pictogram-motion",
+  "private": true,
+  "type": "module",
+  "scripts": { "render": "npx --yes hyperframes@0.10.58 render --fps 24 -o renders/p02.mp4" },
+  "dependencies": { "gsap": "3.15.0", "@fontsource/inter-tight": "*", "@fontsource/dm-mono": "*" }
+}
