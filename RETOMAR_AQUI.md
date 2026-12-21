@@ -54,4 +54,4 @@ Comprobación rápida: buscar `mcp__Canva__get-design`. Si devuelve "No matching
 
 - Preparar el entorno en una sesión nueva: `bash video/setup_entorno_video.sh`.
 
-Próximos pasos: (1) devolución del usuario sobre la práctica 02 como video piloto; (2) escuchar la voz sintética de la práctica 03 o reemplazarla por una voz humana; (3) verificar en línea el dato de Oxfam; (4) videos 02 y 04, solo si el usuario autoriza compartirlos con enlace.
+Próximos pasos: (1) devolución del usuario sobre la práctica 02 como video piloto; (2) buscar una fuente más reciente para el dato (opcional); (3) videos 02 y 04, solo si el usuario autoriza compartirlos con enlace.

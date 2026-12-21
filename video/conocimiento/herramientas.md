@@ -39,7 +39,7 @@ Niveles: **A** probado acá · **B** fuente primaria · **C** afirmación del cr
 
 ## Red del entorno (hosts habilitados para video)
 
-`huggingface.co`, `cdn-lfs.huggingface.co`, `cdn-lfs.hf.co`, `cas-bridge.xethub.hf.co`, `us.aws.cdn.hf.co`, `cas-server.xethub.hf.co` (modelos Whisper) y `www.instagram.com`, que no sirve: Instagram responde 429 a servidores en la nube. `cdn.jsdelivr.net` **no** está habilitado.
+`huggingface.co`, `cdn-lfs.huggingface.co`, `cdn-lfs.hf.co`, `cas-bridge.xethub.hf.co`, `us.aws.cdn.hf.co`, `cas-server.xethub.hf.co` (modelos Whisper) y `www.instagram.com`, que no sirve: Instagram responde 429 a servidores en la nube. `www-cdn.oxfam.org` (verificación de datos). `cdn.jsdelivr.net` **no** está habilitado.
 
 ## Pagos o cerrados (no recomendados)
 

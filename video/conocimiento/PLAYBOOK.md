@@ -6,7 +6,7 @@ Versión 1 (2026-12-21). Sale de 6 de los 8 videos de referencia y de 2 práctic
 `bash video/setup_entorno_video.sh`: instala la transcripción, el modelo Whisper y prueba un render con HyperFrames.
 
 ## 1. Idea y dato
-- Un video = una idea. Si hay un dato, que tenga **fuente primaria verificada** y que la fuente aparezca en pantalla.
+- Un video = una idea. Si hay un dato, que tenga **fuente primaria verificada** y que la fuente aparezca en pantalla **con el año de los datos**. Leer la metodología: qué mide exactamente el número (en la práctica 03, "emisiones" eran "emisiones por consumo individual", el 64 % del total) y ajustar el texto a eso.
 - Escribir el gancho del primer segundo: pregunta ("¿Quién emite?"), dato que sorprenda o promesa concreta. Nunca exagerar lo que el video no cumple.
 
 ## 2. Estilo

@@ -21,9 +21,9 @@ Misma pieza que la práctica 02, retemporizada a la voz (16 s).
 Errores de método corregidos: medir el golpe por pico máximo daba +43 ms en un corte, cuando el ataque real estaba a +0,8 ms; estimar el ducking restando la voz de la mezcla daba números incoherentes. Medir la rama de música por separado resolvió las dos cosas.
 
 ## Límites
-- **Voz sintética:** Whisper entendió "vico" por "rico" y "seco" por "cerca". Puede ser un error del reconocimiento o una pronunciación imperfecta: **hay que escucharla**. Para publicar conviene una voz humana.
+- **Voz sintética:** Whisper entendió "vico" por "rico" y "seco" por "cerca", pero el usuario la escuchó y **la aprobó** (2026-12-21): el error era del reconocimiento.
 - La voz se entrenó con OpenSLR 61, que tiene licencia **CC BY-SA 4.0**. Hay que dar crédito: «Voz: Piper `es_AR-daniela-high` (datos: OpenSLR 61, CC BY-SA 4.0)». No queda claro si la licencia se extiende al audio que genera el modelo; ver dudas.
-- El dato de Oxfam (2015) sigue **sin verificar en línea** (ver práctica 02).
+- Dato: **Verificado en la fuente primaria** (2026-12-21): Oxfam, *Extreme Carbon Inequality*, media briefing, 2 de diciembre de 2015 (`https://www-cdn.oxfam.org/s3fs-public/file_attachments/mb-extreme-carbon-inequality-021215-en.pdf`): "the poorest half of the global population … are responsible for only around 10% of total global emissions attributed to individual consumption" y "Around 50% of these emissions meanwhile can be attributed to the richest 10%". **Matices:** son emisiones de CO₂ por **consumo individual**, que en ese conjunto de datos son el 64 % del total mundial; los datos de emisiones son de **2007** y los de ingresos de **2008**. Por eso el texto en pantalla dice "de las emisiones por consumo" y el rótulo "OXFAM (2015) · DATOS 2007" (corregido en la práctica 03; la práctica 02 conserva la versión anterior, menos precisa). La voz dice "de las emisiones" a secas: el texto en pantalla precisa.
 
 ## Reproducir
 ```bash
