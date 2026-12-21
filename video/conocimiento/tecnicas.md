@@ -1,5 +1,37 @@
-# tecnicas
+# Técnicas
 
-Se amplía con cada video procesado. Ver protocolo en `video/PROMPT_aprender_a_crear_videos.md` (§5 niveles de evidencia, §7 contenido esperado).
+Cada técnica con su fuente (ficha), su nivel de evidencia y cómo se hace acá.
 
-_Sin entradas todavía._
+## Subtítulos y texto en pantalla
+| Técnica | Cómo | Fuente | Nivel |
+|---|---|---|---|
+| Subtítulo cinético palabra por palabra | Cada palabra aparece con *pop* (escala 0,85→1, `back.out`) cuando se dice | 05, 06, 07, 08 | **A** (práctica 01) |
+| Una palabra clave por frase | Resaltada en serif itálica dentro de una caja de color de acento | 05 | **A** |
+| Sincronía con la voz | Marcas de tiempo por palabra (WhisperX o faster-whisper `word_timestamps=True`) → tiempos de aparición | 06 | B |
+| Texto que no tape la cara | Detección de cara con MediaPipe → zonas prohibidas para overlays | 06 | B |
+| Tarjeta-sistema numerada | Tarjeta con título + "0X/0N" + subtítulo, siempre igual | 06, 01 | observado |
+
+## Estructura y ritmo
+| Técnica | Cómo | Fuente | Nivel |
+|---|---|---|---|
+| Gancho en el primer segundo | Promesa de jerarquía ("la primera skill"), pregunta ("¿qué pasa si…?") o dato curioso ("La vendió. Dos veces.") | 05, 07, 01 | observado |
+| Lista numerada | Ítems de 1–6 s; lista visible con el ítem actual resaltado | 03, 07, 01 | observado |
+| Un concepto por plano (~2 s) | Cortar por idea, no por tiempo | 05 | observado |
+| Demo dentro del reel | Mostrar el comando y su resultado, no solo hablar | 05, 07 | observado |
+| Mismo sujeto, estilo variable | Para comparar estilos aislando la variable | 03 | observado |
+
+## Formatos explicativos (reutilizables como skills propias)
+"Qué pasa si" en 3D · minimalista con datos · monigotes de palitos · despiece isométrico con rótulos · mapa 3D con ruta animada · gráfico de barras que crece con datos reales (07). Pizarra, acuarela, papel recortado y más (03, 08).
+
+## Audio
+| Técnica | Cómo | Fuente | Nivel |
+|---|---|---|---|
+| *Ducking* | Bajar la música cuando hay voz: `ffmpeg … sidechaincompress` | 06 | B |
+| Limpieza de voz | DeepFilterNet | 06 | B |
+| Normalización para redes | `ffmpeg -af loudnorm`. El video no dice el valor objetivo; hay que verificarlo en la documentación de Meta antes de fijarlo | 06 | D (valor no verificado) |
+
+## Control de calidad
+| Técnica | Cómo | Fuente | Nivel |
+|---|---|---|---|
+| Autorrevisión por fotogramas | Extraer fotogramas del render y revisarlos antes de entregar | 01, 06 | **A** (se hizo en la práctica 01) |
+| Prueba final de instalación | Correr una prueba mínima después de instalar el kit | 06 | B |

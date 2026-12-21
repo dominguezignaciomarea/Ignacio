@@ -45,11 +45,13 @@ Comprobación rápida: buscar `mcp__Canva__get-design`. Si devuelve "No matching
 
 ## Proyecto D — Aprender a crear y editar videos
 
-**Estado: protocolo armado, ningún video procesado todavía.**
+**Estado: 6 de 8 videos procesados (fichas + verificación); 1 práctica con nivel A (HyperFrames). Videos 02 y 04 bloqueados: superan los 10 MB del conector de Drive.**
 
 - Protocolo: **`video/PROMPT_aprender_a_crear_videos.md`** (también como skill `/aprender-de-video`).
 - Videos de referencia y estado: **`video/referencias/INDICE.md`** (8 reels en Drive, carpeta `1PO4kQOqNK193GpFjTFYynnYipnWKxg39`).
 - Base de conocimiento: `video/conocimiento/`. Ejercicios: `video/practicas/`.
 - El usuario autorizó instalar, descargar, commitear y pushear sin pedir permiso.
 
-Próximo paso: descargar el video 05 desde Drive y correr las fases 1–7.
+- Preparar el entorno en una sesión nueva: `bash video/setup_entorno_video.sh`.
+
+Próximos pasos: (1) conseguir 02 y 04 (versión comprimida a menos de 10 MB, o subirlos al repo); (2) instalar Lemo-Opuscar y practicar un estilo; (3) práctica de subtítulos sincronizados con la voz + *ducking*; (4) `PLAYBOOK.md` y video piloto.
