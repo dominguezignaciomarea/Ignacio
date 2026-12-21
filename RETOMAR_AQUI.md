@@ -40,3 +40,16 @@ Pendiente: terminar las placas que faltan, y conseguir del usuario las fotos rea
 Si las herramientas `mcp__Canva__*` no aparecen en la sesión, **reconectar Canva no alcanza**: el listado de herramientas MCP se congela al iniciar la sesión. Hay que reconectar y después **abrir una sesión nueva**.
 
 Comprobación rápida: buscar `mcp__Canva__get-design`. Si devuelve "No matching deferred tools found", las herramientas no están cargadas.
+
+---
+
+## Proyecto D — Aprender a crear y editar videos
+
+**Estado: protocolo armado, ningún video procesado todavía.**
+
+- Protocolo: **`video/PROMPT_aprender_a_crear_videos.md`** (también como skill `/aprender-de-video`).
+- Videos de referencia y estado: **`video/referencias/INDICE.md`** (8 reels en Drive, carpeta `1PO4kQOqNK193GpFjTFYynnYipnWKxg39`).
+- Base de conocimiento: `video/conocimiento/`. Ejercicios: `video/practicas/`.
+- El usuario autorizó instalar, descargar, commitear y pushear sin pedir permiso.
+
+Próximo paso: descargar el video 05 desde Drive y correr las fases 1–7.
