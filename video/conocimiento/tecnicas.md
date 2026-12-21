@@ -34,9 +34,11 @@ Cada técnica con su fuente (ficha), su nivel de evidencia y cómo se hace acá.
 ## Audio
 | Técnica | Cómo | Fuente | Nivel |
 |---|---|---|---|
-| *Ducking* | Bajar la música cuando hay voz: `ffmpeg … sidechaincompress` | 06 | B |
+| *Ducking* | Bajar la música cuando hay voz: `ffmpeg … sidechaincompress` (≈ −10 dB) | 06 | **A** (práctica 03) |
 | Limpieza de voz | DeepFilterNet | 06 | B |
-| Normalización para redes | `ffmpeg -af loudnorm`. El video no dice el valor objetivo; hay que verificarlo en la documentación de Meta antes de fijarlo | 06 | D (valor no verificado) |
+| Normalización | `loudnorm` en dos pasadas a −14 LUFS / ≤ −1 dBTP (valor del STYLE.md de Pictogram Motion; el valor que pide Instagram sigue sin verificar en una fuente de Meta) | 06, STYLE.md | **A** (técnica); D (valor de Instagram) |
+| Música en el beat | Acentos en cada corte, silencio antes del golpe final | STYLE.md | **A** (±1,1 ms) |
+| Sincronía palabra → imagen | Marcas por palabra → tiempo de aparición de cada número | 06, 01 | **A** (práctica 03) |
 
 ## Control de calidad
 | Técnica | Cómo | Fuente | Nivel |

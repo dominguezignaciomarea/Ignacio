@@ -31,8 +31,13 @@ Versión 1 (2026-12-21). Sale de 6 de los 8 videos de referencia y de 2 práctic
 - Extraer 4–8 fotogramas (`ffmpeg … select … tile`) y **mirarlos**: texto cortado, contraste, superposiciones, tiempos de lectura. Corregir y volver a renderizar.
 - Verificar con `ffprobe`: 1080×1920 y la duración esperada.
 
-## 6. Audio (pendiente de práctica, nivel B)
-- Limpiar la voz con DeepFilterNet; bajar la música bajo la voz con `sidechaincompress`; normalizar con `loudnorm` (el STYLE.md de Pictogram Motion indica −14 LUFS y ≤ −1 dBTP).
+## 6. Audio (nivel A, práctica 03)
+1. **Voz primero.** Humana si es para publicar; si no, Piper local (`es_AR-daniela-high`, con crédito CC BY-SA). Una línea por plano.
+2. **Marcas por palabra** (faster-whisper `word_timestamps=True`) → cada número o palabra clave aparece en la palabra que lo nombra. Los cortes de plano quedan en la grilla del beat.
+3. **Música** en el tempo del video, con acentos en cada corte y medio beat o un beat de silencio antes del golpe final.
+4. **Ducking:** `sidechaincompress=threshold=0.05:ratio=3:attack=15:release=350` → la música baja ~10 dB bajo la voz. Medirlo sobre la rama de música, no restando pistas.
+5. **Normalizar** en dos pasadas: `loudnorm=I=-14:TP=-1.5` (con AAC el pico sube ~0,5 dB, por eso −1,5 para llegar a ≤ −1).
+6. **Verificar:** `ebur128=peak=true` (LUFS y pico) y el ataque de cada golpe por umbral (±15 ms). La voz limpia con DeepFilterNet queda en nivel B (no hizo falta con voz sintética).
 
 ## 7. Publicación
 - Subtítulos siempre. Fuente del dato en pantalla y en el texto de la publicación.

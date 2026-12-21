@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="node_modules/gsap/dist/gsap.min.js"></script>
+    <style>
+      /* Práctica 03 (audio) — tiempos atados a la voz; estilo "Pictogram Motion" (Lemo-Opuscar, STYLE.md seguido como guía; código propio).
+         Dato: desigualdad de emisiones por consumo. Tempo 120 BPM (beat = 0,5 s), 24 fps. */
+      @font-face { font-family: "IT"; font-weight: 900; src: url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-900-normal.woff2); }
+      @font-face { font-family: "IT"; font-weight: 700; src: url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2); }
+      @font-face { font-family: "DM"; font-weight: 500; src: url(node_modules/@fontsource/dm-mono/files/dm-mono-latin-500-normal.woff2); }
+      :root {
+        /* un solo tono "brasa" en cinco valores + neutro oscuro, crema y tinta */
+        --t1: #2a0f0b; --t2: #5a1e14; --t3: #9a331d; --t4: #d6603a; --t5: #f0b085;
+        --night: #141012; --cream: #f6ecdc; --cold: #6f8f8c;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--night); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: var(--cream); font-family: "IT", sans-serif; }
+      .card { position: absolute; inset: 0; overflow: hidden; }
+      .pattern { position: absolute; left: -320px; top: 0; }
+      .row { display: flex; height: 320px; }
+      .cell { width: 320px; height: 320px; position: relative; }
+      .cell i { position: absolute; border-radius: 50%; }
+      .hud { position: absolute; font-family: "DM", monospace; font-size: 24px; letter-spacing: 0.18em; color: var(--cream); opacity: 0.85; }
+      .ticks { position: absolute; left: 72px; right: 72px; top: 150px; display: flex; gap: 12px; align-items: flex-end; }
+      .tk { flex: 1; height: 8px; background: var(--cream); opacity: 0.2; border-radius: 4px; }
+      .mask { overflow: hidden; display: block; }
+      .mask > span { display: block; }
+      .title { font-weight: 900; font-size: 168px; line-height: 0.92; letter-spacing: -0.045em; }
+      .sub { font-weight: 700; font-size: 54px; line-height: 1.1; letter-spacing: -0.01em; margin-top: 18px; }
+      .meta { font-family: "DM", monospace; font-size: 26px; letter-spacing: 0.12em; margin-top: 26px; opacity: 0.9; }
+      .chip { display: inline-block; font-family: "DM", monospace; font-size: 26px; letter-spacing: 0.14em; padding: 10px 18px; border-radius: 30px; background: var(--cream); color: var(--night); }
+      .people { position: absolute; left: 60px; right: 60px; display: flex; justify-content: space-between; }
+      .cells10 { position: absolute; left: 72px; right: 72px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+      .em { aspect-ratio: 1; border-radius: 50%; background: var(--t2); position: relative; }
+      .em b { position: absolute; inset: 14%; border-radius: 50%; background: var(--t1); }
+      .big { font-weight: 900; font-size: 300px; letter-spacing: -0.06em; line-height: 0.9; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="1080" data-height="1920">
+
+      <!-- CARD 01: gancho -->
+      <section class="card clip" id="c1" data-start="0" data-duration="4.5" data-track-index="0" style="background: var(--t2)">
+        <div class="pattern" id="pat1"></div>
+        <div class="ticks"><div class="tk" style="opacity:1;height:16px"></div><div class="tk"></div><div class="tk"></div></div>
+        <div class="hud" style="left:72px;top:72px">EMISIONES · CONSUMO</div>
+        <div class="hud" style="right:72px;top:72px">01 / 03</div>
+        <div style="position:absolute;left:72px;right:72px;top:1180px">
+          <span class="mask"><span class="title" id="c1t">¿Quién</span></span>
+          <span class="mask"><span class="title" id="c1t2">emite?</span></span>
+          <span class="mask"><span class="sub" id="c1s">La población mundial, en diez partes iguales.</span></span>
+        </div>
+      </section>
+
+      <!-- CARD 02: el 10 % más rico -->
+      <section class="card clip" id="c2" data-start="4.5" data-duration="4.5" data-track-index="1" style="background: var(--night)">
+        <div class="ticks"><div class="tk" style="opacity:0.45"></div><div class="tk" style="opacity:1;height:16px"></div><div class="tk"></div></div>
+        <div class="hud" style="left:72px;top:72px">EMISIONES · CONSUMO</div>
+        <div class="hud" style="right:72px;top:72px">02 / 03</div>
+        <div class="people" id="pp2" style="top:300px"></div>
+        <div class="hud" style="left:72px;top:600px">CADA CÍRCULO = 10 % DE LAS EMISIONES</div>
+        <div class="cells10" id="em2" style="top:660px"></div>
+        <div style="position:absolute;left:72px;right:72px;top:1210px">
+          <span class="mask"><span class="sub" id="c2s" style="color:var(--t5)">El 10 % más rico</span></span>
+          <span class="mask"><span class="big" id="c2n">≈50 %</span></span>
+          <span class="mask"><span class="sub" id="c2s2">de las emisiones.</span></span>
+        </div>
+      </section>
+
+      <!-- CARD 03: la mitad más pobre -->
+      <section class="card clip" id="c3" data-start="9" data-duration="3.5" data-track-index="2" style="background: var(--night)">
+        <div class="ticks"><div class="tk" style="opacity:0.45"></div><div class="tk" style="opacity:0.45"></div><div class="tk" style="opacity:1;height:16px"></div></div>
+        <div class="hud" style="left:72px;top:72px">EMISIONES · CONSUMO</div>
+        <div class="hud" style="right:72px;top:72px">03 / 03</div>
+        <div class="people" id="pp3" style="top:300px"></div>
+        <div class="hud" style="left:72px;top:600px">CADA CÍRCULO = 10 % DE LAS EMISIONES</div>
+        <div class="cells10" id="em3" style="top:660px"></div>
+        <div style="position:absolute;left:72px;right:72px;top:1210px">
+          <span class="mask"><span class="sub" id="c3s" style="color:#a9c7c3">La mitad más pobre</span></span>
+          <span class="mask"><span class="big" id="c3n">≈10 %</span></span>
+          <span class="mask"><span class="sub" id="c3s2">de las emisiones.</span></span>
+        </div>
+      </section>
+
+      <!-- CARD 04: cierre -->
+      <section class="card clip" id="c4" data-start="12.5" data-duration="3.5" data-track-index="3" style="background: var(--t4)">
+        <div class="pattern" id="pat4"></div>
+        <div style="position:absolute;left:72px;right:72px;top:620px;color:var(--night)">
+          <span class="mask"><span class="title" id="c4t" style="font-size:132px">Una transición</span></span>
+          <span class="mask"><span class="title" id="c4t2" style="font-size:132px">justa empieza</span></span>
+          <span class="mask"><span class="title" id="c4t3" style="font-size:132px">por quién emite.</span></span>
+          <div style="margin-top:70px" id="c4c"><span class="chip">FUENTE · OXFAM (2015)</span></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      // ---------- patrón de grilla (discos y medios discos en cinco tonos) ----------
+      function rng(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+      function pattern(el, seed, tones, rows) {
+        const r = rng(seed);
+        for (let y = 0; y < rows; y++) {
+          const row = document.createElement("div"); row.className = "row";
+          for (let x = 0; x < 5; x++) {
+            const c = document.createElement("div"); c.className = "cell";
+            const t = () => tones[Math.floor(r() * tones.length)];
+            const k = r();
+            if (k < 0.45) c.innerHTML = `<i style="inset:0;background:${t()}"></i><i style="inset:28%;background:${t()}"></i>`;
+            else if (k < 0.75) c.innerHTML = `<i style="left:0;right:0;top:50%;height:100%;background:${t()}"></i>`;
+            else c.innerHTML = `<i style="width:40%;height:40%;left:30%;top:30%;background:${t()}"></i>`;
+            row.appendChild(c);
+          }
+          el.appendChild(row);
+        }
+      }
+      pattern(document.getElementById("pat1"), 7, ["#5a1e14", "#6a2418", "#4e1a12", "#742a1b"], 6);
+      pattern(document.getElementById("pat4"), 11, ["#d6603a", "#df7048", "#e4825c", "#e8916e"], 6);
+
+      // ---------- pictograma de persona: disco + cápsula + barras de extremo redondo ----------
+      function person(color) {
+        return `<svg width="84" height="230" viewBox="0 0 84 230">
+          <g stroke="${color}" stroke-linecap="round" stroke-width="20" fill="none">
+            <line x1="30" y1="150" x2="24" y2="218"/><line x1="54" y1="150" x2="60" y2="218"/>
+            <line x1="20" y1="84" x2="14" y2="140"/><line x1="64" y1="84" x2="70" y2="140"/>
+          </g>
+          <rect x="22" y="66" width="40" height="96" rx="20" fill="${color}"/>
+          <circle cx="42" cy="32" r="26" fill="${color}"/></svg>`;
+      }
+      function people(id) { const el = document.getElementById(id); for (let i = 0; i < 10; i++) el.innerHTML += `<div class="p" style="opacity:.35">${person("#f6ecdc")}</div>`; return el.children; }
+      function cells(id) { const el = document.getElementById(id); for (let i = 0; i < 10; i++) el.innerHTML += `<div class="em"><b></b></div>`; return el.children; }
+      const p2 = people("pp2"), p3 = people("pp3"), e2 = cells("em2"), e3 = cells("em3");
+
+      // ---------- línea de tiempo (beat = 0,5 s) ----------
+      const B = 0.5, tl = gsap.timeline({ paused: true });
+      const up = (sel, t, d = 0.35) => tl.fromTo(sel, { yPercent: 110 }, { yPercent: 0, duration: d, ease: "expo.out" }, t);
+      // filas del patrón que se deslizan en direcciones alternadas
+      ["pat1", "pat4"].forEach((id, k) => document.getElementById(id).querySelectorAll(".row").forEach((row, i) =>
+        tl.fromTo(row, { x: i % 2 ? -160 : 0 }, { x: i % 2 ? 0 : -160, duration: k ? 3.5 : 4.5, ease: "none" }, k ? 12.5 : 0)));
+      // Voz: v1 @0.5, v2 @5.0, v3 @9.5, v4 @13.0. Eventos en la palabra que los nombra (marcas de faster-whisper).
+      // card 01: "¿Quién emite?" @0.5 · "Dividamos… diez partes iguales" @1.16
+      up("#c1t", 0.5); up("#c1t2", 0.58); up("#c1s", 1.16);
+      // card 02: "El 10 % más rico" @5.0 · "rico" @5.94 · "genera cerca" @6.24 · "mitad" @7.08 · "emisiones" @7.54
+      tl.from(p2, { y: 60, opacity: 0, duration: 0.3, stagger: 0.04, ease: "expo.out" }, 4.5);
+      up("#c2s", 5.0);
+      tl.to(p2[9], { opacity: 1, duration: 0.2 }, 5.9);
+      tl.to(p2[9].querySelectorAll("*"), { fill: "#f0b085", stroke: "#f0b085", duration: 0.2 }, 5.9);
+      for (let i = 0; i < 5; i++) {
+        tl.to(e2[i], { background: "#d6603a", duration: 0.12 }, 6.24 + i * 0.17);
+        tl.to(e2[i].querySelector("b"), { background: "#f0b085", scale: 0.6, duration: 0.18, ease: "back.out(2)" }, 6.24 + i * 0.17);
+      }
+      up("#c2n", 7.08); up("#c2s2", 7.54);
+      // card 03: "La mitad más pobre" @9.5 · "pobre" @10.04 · "10 %" @10.94
+      tl.from(p3, { y: 60, opacity: 0, duration: 0.3, stagger: 0.04, ease: "expo.out" }, 9.0);
+      up("#c3s", 9.5);
+      for (let i = 0; i < 5; i++) {
+        tl.to(p3[i], { opacity: 1, duration: 0.15 }, 10.04 + i * 0.06);
+        tl.to(p3[i].querySelectorAll("*"), { fill: "#a9c7c3", stroke: "#a9c7c3", duration: 0.15 }, 10.04 + i * 0.06);
+      }
+      tl.to(e3[9], { background: "#6f8f8c", duration: 0.12 }, 10.94);
+      tl.to(e3[9].querySelector("b"), { background: "#a9c7c3", scale: 0.6, duration: 0.18, ease: "back.out(2)" }, 10.94);
+      up("#c3n", 10.94); up("#c3s2", 11.2);
+      // card 04: "Una transición" @13.0 · "justa empieza" @13.72 · "por quién emite" @14.38
+      up("#c4t", 13.0); up("#c4t2", 13.72); up("#c4t3", 14.38);
+      tl.from("#c4c", { opacity: 0, duration: 0.3 }, 14.8);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

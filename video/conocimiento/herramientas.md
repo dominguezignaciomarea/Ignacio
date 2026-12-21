@@ -26,7 +26,8 @@ Niveles: **A** probado acá · **B** fuente primaria · **C** afirmación del cr
 | **MediaPipe** | Detección de cara (que el texto no la tape) | Apache 2.0 | B |
 | **PySceneDetect** | Detección de cortes | BSD-3 | B |
 | **DeepFilterNet** | Limpieza de ruido de voz | MIT o Apache 2.0 | B |
-| **FFmpeg** | Corte, *ducking* (sidechaincompress), normalización (loudnorm), exportación | LGPL/GPL | **A** |
+| **Piper TTS** (voz `es_AR-daniela-high`) | Narración local, sin servicios en línea | Código MIT; datos de la voz OpenSLR 61, CC BY-SA 4.0 (dar crédito) | **A** (práctica 03); calidad de pronunciación a revisar |
+| **FFmpeg** | Corte, *ducking* (sidechaincompress), normalización (loudnorm), exportación | LGPL/GPL | **A**: ducking, loudnorm en dos pasadas y medición con ebur128 (práctica 03) |
 
 ## Conectores disponibles en esta cuenta (claude.ai)
 

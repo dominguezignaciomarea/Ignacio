@@ -1,0 +1,7 @@
+{
+  "name": "p03-audio",
+  "private": true,
+  "type": "module",
+  "scripts": { "render": "npx --yes hyperframes@0.10.58 render --fps 24 -o video.mp4" },
+  "dependencies": { "gsap": "3.15.0", "@fontsource/inter-tight": "*", "@fontsource/dm-mono": "*" }
+}
