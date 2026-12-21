@@ -7,6 +7,6 @@
 5. **Cifras de instalaciones de skills.sh (4,6 M, 1,7 M).** No verificadas: skills.sh no es accesible desde este entorno.
 6. **Valor de volumen "que pide Instagram" (video 06).** No dicho ni verificado.
 7. **Videos 02 y 04 sin procesar.** Pesan más de 10 MB, el límite de descarga del conector de Drive; Drive no tiene transcripción de ellos. Solo se conoce el título: el 02 trata de **jerarquía visual por grosor de trazo** ("si todas las líneas pesan lo mismo, ¿dónde mirás primero?") y el 04 promete una "guía de MOTION" (C). Vía pendiente: compartirlos con enlace público y habilitar el host de descarga de Drive, solo si el usuario lo autoriza.
+8. **Dato de Oxfam (2015) en la práctica 02.** Tomado de la Clase 2 del usuario; no se consultó la fuente en línea. Verificar antes de publicar.
 9. **Licencia del audio generado por Piper.** Los datos de la voz son CC BY-SA 4.0; no está claro si la licencia alcanza al audio que genera el modelo. Mientras tanto se da crédito siempre.
 10. **Pronunciación de la voz sintética** ("vico" por "rico", según Whisper). Falta escucharla.
-8. **Dato de Oxfam (2015) en la práctica 02.** Tomado de la Clase 2 del usuario; no se consultó la fuente en línea. Verificar antes de publicar.
