@@ -118,3 +118,22 @@ Fuente: lectura de elementos con `read-design` del carrusel **"Crisis de recicla
   - Al copiar páginas sueltas (`copy-design` con `page_numbers`), **cambian los IDs de página**; los IDs de elementos se mantienen. Hay que releer el diseño antes de editar.
   - Al reemplazar un texto de varias líneas, Canva puede **agregar viñetas de lista solas**: se corrige con `format_text` → `list_level: 0`.
   - Las cruces (`MAEKu1Khuow`) son imágenes sueltas en posiciones fijas (top 538 / 584 / 667): si cambia la cantidad de líneas de cada punto, hay que reubicarlas.
+
+## Sistema de carrusel 4:5 (referencia normativa real)
+
+Ver **`UTE_AMBIENTE_sistema_carrusel_4x5.md`** — ingeniería inversa del carrusel COP31
+(`DAHaoXka3oQ`) editado a mano por el usuario. Contiene fontRefs, tamaños, posiciones fijas
+e IDs de assets de textura exactos.
+
+**Corrige varias suposiciones de este documento para el formato carrusel:**
+- El fondo de las placas es **negro `#000000`**, no verde.
+- Los títulos van **alineados a la derecha**, en `YAFdJhmxbVQ` peso `heavy` a 109.575.
+- El cuerpo va en **bold, justificado, interlineado 0.97**.
+- Las "ondas orgánicas" son en realidad **papel rasgado** con assets de imagen
+  (`MAFvW5ALujQ`, `MAE0kygyIHE`), no formas generadas.
+- El logo va **centrado al pie, a 288 px**.
+- La navegación son **5 puntos**, no numeración ni flecha.
+- **No se usa acento rojo.**
+
+Regla de trabajo: para un carrusel nuevo, **copiar `DAHaoXka3oQ` y reemplazar contenido**,
+nunca construir desde cero — el conector no permite elegir tipografía ni el peso `heavy`.
