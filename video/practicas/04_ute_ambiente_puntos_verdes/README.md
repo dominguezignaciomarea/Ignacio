@@ -64,6 +64,6 @@ npm i && npm run render && bash mezclar.sh   # deja final.mp4; intermedios en bu
 ```
 
 ## Pendiente de decisión del usuario
-- Voz: sintética (ahora) o grabada por una persona de UTE. Para publicar, el PLAYBOOK recomienda voz humana.
+- ~~Voz: sintética o humana.~~ **Decidido por el usuario (2026-12-21): se mantiene la voz sintética.** El crédito de la voz va en el texto de la publicación (ver `publicacion.md`).
 - Fotos reales de puntos verdes o de cooperativas para el plano 01, si se consiguen por Drive.
-- Texto de la publicación, con fuente y crédito de la voz.
+- Texto de la publicación: borrador en `publicacion.md`, a revisar.

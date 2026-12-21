@@ -54,4 +54,4 @@ Comprobación rápida: buscar `mcp__Canva__get-design`. Si devuelve "No matching
 
 - Preparar el entorno en una sesión nueva: `bash video/setup_entorno_video.sh`.
 
-Próximos pasos: (0) devolución del usuario sobre el video UTE AMBIENTE (práctica 04): voz sintética o humana, fotos reales, texto de la publicación; (1) devolución del usuario sobre la práctica 02 como video piloto; (2) buscar una fuente más reciente para el dato (opcional); (3) videos 02 y 04, solo si el usuario autoriza compartirlos con enlace.
+Próximos pasos: (0) devolución del usuario sobre el video UTE AMBIENTE (práctica 04): voz sintética **aprobada** (2026-12-21); faltan la revisión de "porteña" de oído, las fotos reales y la aprobación del texto de la publicación (`publicacion.md`); (1) devolución del usuario sobre la práctica 02 como video piloto; (2) buscar una fuente más reciente para el dato (opcional); (3) videos 02 y 04, solo si el usuario autoriza compartirlos con enlace.
