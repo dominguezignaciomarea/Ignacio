@@ -55,3 +55,8 @@ reel/DZu9ZFIxnmg · reel/Dbv7u8IJzHz · reel/DfK0msHpNE2
 
 ## v8 (31/12)
 - Sumadas 13 fotos/placas y 2 videos (audiencia pública en 7 cortes; "No me olvides"). Calles: marchas, afiches de Glaciares, audiencia. Talleres y formaciones: jornada CERA, placa de articulación, kermés y juegos. Cada debate: "No me olvides" y placa del 1%. Selfie de la marcha des-espejada. Duración 2:00.
+
+## v9 (31/12) - audio
+- Música original generada por código (120 bpm, bombo y platillo; sin derechos de terceros) + efectos en cada bloque + frases de los videos con la música atenuada. Script: UTE_AMBIENTE_video_resumen_audio.py (correr después del render; mezcla con ffmpeg -c:v copy, loudnorm -14 LUFS).
+- Frases: reel Glaciares (0-13,7 · 29,6-38 · 51,7-55,2), audiencia (17,4-25,4), Enseñemos EA (109-117), cartoneros (99-104,4).
+- Transcripción hecha con faster-whisper small (Hugging Face).
