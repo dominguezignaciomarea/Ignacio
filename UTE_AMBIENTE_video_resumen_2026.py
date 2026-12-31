@@ -52,70 +52,178 @@ fm=fm.filter(ImageFilter.GaussianBlur(0.8))
 black=Image.new('RGB',footer.size,(0,0,0)); black.paste(footer,(0,0),fm); footer=black
 def add_footer(c): c.paste(footer,(0,H-footer.height),fm)
 
-def photo(n,caption):
-    src=load(n)
-    bg=ImageEnhance.Brightness(cover(src,W,H).filter(ImageFilter.GaussianBlur(30))).enhance(0.35)
-    r=min(W/src.width,1350/src.height); fg=src.resize((int(src.width*r),int(src.height*r)),Image.LANCZOS)
-    y=max(230,(H-fg.height)//2-70)
-    band=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(band); f=F(PB,52)
-    lines=wrap(d,caption,f,920); by=min(y+fg.height+40,1560); bh=len(lines)*68+46
-    d.rectangle([0,by,W,by+bh],fill=GREEN+(215,))
-    center(d,by+22,caption,f,lh=1.3,maxw=920)
-    def frame(t):
-        c=bg.copy(); c.paste(zoom(fg,1+0.07*t),((W-fg.width)//2,y)); c.paste(band,(0,0),band); return c
-    return frame
-def placa(n):
-    src=load(n); r=min(W/src.width,1640/src.height)
-    fg=src.resize((int(src.width*r),int(src.height*r)),Image.LANCZOS)
-    bg=ImageEnhance.Brightness(cover(src,W,H).filter(ImageFilter.GaussianBlur(40))).enhance(0.25)
-    def frame(t):
-        z=0.955+0.045*t; im=fg.resize((int(fg.width*z),int(fg.height*z)),Image.BICUBIC)
-        c=bg.copy(); c.paste(im,((W-im.width)//2,(H-im.height)//2)); return c
-    return frame
-def section(num,title):
-    base=Image.new('RGB',(W,H),(0,0,0)); d=ImageDraw.Draw(base)
-    f=F(RH,128); lines=wrap(d,title,f,940); y=780-len(lines)*70
-    d.rectangle([W/2-70,y-70,W/2+70,y-56],fill=GREEN)
-    center(d,y,title,f,lh=1.12)
-    add_footer(base)
-    return lambda t:base
-clip=[]
-p=subprocess.run(['ffmpeg','-v','error','-i',M+'reel1.mp4','-vf','scale=1080:1920,fps=30','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
-for i in range(len(p)//(W*H*3)): clip.append(p[i*W*H*3:(i+1)*W*H*3])
-def title(dur):
-    def frame(t):
-        i=min(int(t*dur*FPS),len(clip)-1)
-        c=ImageEnhance.Brightness(Image.frombytes('RGB',(W,H),clip[i])).enhance(0.32); d=ImageDraw.Draw(c)
-        center(d,430,'UTE AMBIENTE',F(RH,118))
-        center(d,590,'2026',F(RH,330),fill=GREEN)
-        center(d,1010,'UN AÑO EN DEFENSA\nDEL AMBIENTE',F(RH,82))
-        add_footer(c); return c
-    return frame
-def outro():
-    base=Image.new('RGB',(W,H),(0,0,0)); d=ImageDraw.Draw(base)
-    y=center(d,330,'SE DISCUTE EL CLIMA, SE DECIDE EL FUTURO',F(RH,108))
-    d.rectangle([W/2-70,y+40,W/2+70,y+54],fill=GREEN)
-    y=center(d,y+110,'Seguimos en 2027',F(PB,62))
-    center(d,y+20,'@ute.ambiente',F(PB,52),fill=GREEN)
-    add_footer(base); return lambda t:base
 
-T=[(3.6,title(3.6)),
- (1.5,section(1,'EN LAS AULAS')),(1.8,placa('c01_planifiquemos.png')),(2.8,photo('f6_escuela.png','¿Qué podemos hacer desde nuestro lugar?')),(2.3,photo('f5_equipo.png','Construimos educación ambiental')),(1.8,placa('c03_malvinas.png')),(1.8,placa('c07_semana.png')),
- (1.5,section(2,'EN DEFENSA DEL TERRITORIO')),(1.8,placa('c02_soberania.png')),(1.8,placa('c04_audiencia.png')),(1.8,placa('c10_extranjerizacion.png')),
- (1.5,section(3,'NOS ENCONTRAMOS')),(2.8,photo('f1_casa.png','Debatimos y nos organizamos')),(2.8,photo('f2_jornada.png','Jornadas de formación docente')),(1.8,placa('c05_feria.png')),(2.5,photo('f3_taller.png','Talleres abiertos a la comunidad')),(2.5,photo('f4_chicos.png','Las infancias, protagonistas')),
- (1.5,section(4,'FRENTE A LA CRISIS AMBIENTAL')),(1.8,placa('c06_crisis.png')),(1.8,placa('c08_reciclado.png')),(1.8,placa('c09_julio.png')),(1.8,placa('c11_cop31.png')),
- (4.5,outro())]
-ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-shortest','-c:v','libx264','-preset','medium','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart',S+'/UTE_AMBIENTE_resumen_2026.mp4'],stdin=subprocess.PIPE)
-X=9; prev=None; sheet=[]
-for dur,fn in T:
-    n=int(dur*FPS)
-    for i in range(n):
-        c=fn(i/max(1,n-1))
-        if prev is not None and i<X: c=Image.blend(prev,c,(i+1)/(X+1))
-        ff.stdin.write(c.tobytes())
-        if i==n//2: sheet.append(c.resize((216,384)))
-    prev=c.copy()
+import math
+from PIL import ImageChops
+def ease(p): return 1-(1-p)**3
+def punch(im,z,dx=0,dy=0):
+    w,h=im.size; cw,ch=w/z,h/z
+    x=min(max((w-cw)/2+dx,0),w-cw); y=min(max((h-ch)/2+dy,0),h-ch)
+    return im.resize((w,h),Image.BILINEAR,box=(x,y,x+cw,y+ch))
+def reader(n,start,N,fit):
+    vf=('scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:black' if fit
+        else 'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920')+',fps=30,eq=saturation=1.18:contrast=1.05'
+    p=subprocess.Popen(['ffmpeg','-v','error','-ss',str(start),'-i',M+n,'-t',str(N/30+0.5),'-an','-vf',vf,'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
+    last=None
+    for i in range(N):
+        b=p.stdout.read(W*H*3)
+        if len(b)==W*H*3: last=Image.frombytes('RGB',(W,H),b)
+        yield last
+    p.stdout.close(); p.kill(); p.wait()
+# segmentos: (frames, generador, leyenda, titulo)
+def V(n,start,N=30,cap=None,title=None,fit=False):
+    def g():
+        for i,f in enumerate(reader(n,start,N,fit)): yield punch(f,1.0+0.03*i/N)
+    return (N,g,cap,title)
+def Ph(n,box=None,N=30,cap=None,title=None,mode='fit',way=1):
+    def g():
+        src=load(n)
+        if box: src=src.crop(box)
+        if mode=='pan':   # recorrido horizontal a pantalla casi completa
+            r=1500/src.height; fg=src.resize((int(src.width*r),1500),Image.LANCZOS)
+            bg=ImageEnhance.Brightness(cover(src,W,H).filter(ImageFilter.GaussianBlur(30))).enhance(0.4)
+            for i in range(N):
+                p=i/max(1,N-1); p=p if way>0 else 1-p
+                c=bg.copy(); c.paste(fg,(-int((fg.width-W)*(0.15+0.7*p)),210)); yield c
+        else:
+            bg=ImageEnhance.Brightness(cover(src,W,H).filter(ImageFilter.GaussianBlur(25))).enhance(0.45)
+            r=min(W*1.04/src.width,1600/src.height); fg=src.resize((int(src.width*r),int(src.height*r)),Image.LANCZOS)
+            for i in range(N):
+                p=i/max(1,N-1); z=1.0+0.10*p
+                im=fg.resize((int(fg.width*z),int(fg.height*z)),Image.BILINEAR)
+                c=bg.copy(); c.paste(im,((W-im.width)//2,(H-im.height)//2)); yield c
+    return (N,g,cap,title)
+def Pl(n,N=9,ang=0,title=None):
+    def g():
+        src=load(n); r=min(940/src.width,1500/src.height)
+        fg=src.resize((int(src.width*r),int(src.height*r)),Image.LANCZOS).convert('RGBA')
+        bg=ImageEnhance.Brightness(cover(src,W,H).filter(ImageFilter.GaussianBlur(20))).enhance(0.45)
+        for i in range(N):
+            p=ease(min(1,(i+1)/6)); z=1.3-0.3*p
+            im=fg.resize((int(fg.width*z),int(fg.height*z)),Image.BILINEAR).rotate(ang*(2-p),resample=Image.BILINEAR,expand=True)
+            c=bg.copy(); c.paste(im,((W-im.width)//2,(H-im.height)//2),im); yield c
+    return (N,g,None,title)
+
+# textos cinéticos
+def textlayer(text,size,bg=GREEN):
+    f=F(RH,size); d0=ImageDraw.Draw(Image.new('L',(1,1)))
+    lines=wrap(d0,text,f,940); lh=int(size*1.22)
+    L=Image.new('RGBA',(W,lh*len(lines)+40),(0,0,0,0)); d=ImageDraw.Draw(L); y=20
+    for i,l in enumerate(lines):
+        tw=d.textlength(l,font=f); col=bg if i%2==0 else (255,255,255)
+        d.rectangle([W/2-tw/2-28,y,W/2+tw/2+28,y+lh-6],fill=col+(255,))
+        d.text((W/2,y+lh/2-4),l,font=f,fill=(255,255,255) if i%2==0 else (0,0,0),anchor='mm'); y+=lh
+    return L
+def caplayer(text):
+    f=F(PB,54); L=Image.new('RGBA',(W,110),(0,0,0,0)); d=ImageDraw.Draw(L)
+    tw=d.textlength(text,font=f); d.polygon([(0,0),(tw+110,0),(tw+70,104),(0,104)],fill=GREEN+(235,))
+    d.text((40,52),text,font=f,fill=(255,255,255),anchor='lm'); return L
+
+# transiciones
+paper=load('c11_cop31.png'); paper=footer.crop((0,footer.height-230,W,footer.height))
+pm=paper.convert('L').point(lambda v:255 if v>150 else 0)
+# borde de papel sin el logo
+edge=footer.crop((0,footer.height-260,330,footer.height))
+edge=Image.new('RGB',(W,260)); 
+for k,x in enumerate(range(0,W,330)):
+    t=footer.crop((0,footer.height-260,330,footer.height))
+    edge.paste(t.transpose(Image.FLIP_LEFT_RIGHT) if k%2 else t,(x,0))
+em=edge.convert('L').point(lambda v:255 if v>150 else 0)
+PH=1700
+panel=Image.new('RGBA',(W,PH),(0,0,0,0))
+panel.paste(GREEN+(255,),(0,200,W,PH-200))
+panel.paste(edge,(0,0),em); panel.paste(GREEN+(255,),(0,252,W,262))
+panel.paste(edge.transpose(Image.FLIP_TOP_BOTTOM),(0,PH-260),em.transpose(Image.FLIP_TOP_BOTTOM))
+ImageDraw.Draw(panel).rectangle([0,250,W,PH-250],fill=GREEN+(255,))
+def hblur(im,k):
+    if k<2: return im
+    return im.resize((max(1,W//int(k)),H),Image.BOX).resize((W,H),Image.BILINEAR)
+def trans(kind,a,b,p):
+    if kind=='whip':
+        x=int(ease(p)*W); c=Image.new('RGB',(W,H)); c.paste(a,(-x,0)); c.paste(b,(W-x,0))
+        return hblur(c,1+38*math.sin(math.pi*p))
+    if kind=='zoom':
+        if p<0.5: return punch(a,1+1.4*p)
+        return punch(b,1+1.4*(1-p))
+    if kind=='flash': return Image.blend(b,Image.new('RGB',(W,H),(255,255,255)),max(0,1-p*1.4))
+    if kind=='paper':
+        c=(a if p<0.5 else b).copy(); y=int(H-(H+PH)*p); c.paste(panel,(0,y),panel); return c
+    if kind=='glitch':
+        r,g,bl=b.split(); o=int(70*(1-p))
+        c=Image.merge('RGB',(ImageChops.offset(r,o,0),g,ImageChops.offset(bl,-o,0)))
+        if p<0.6:
+            for y in range(120,H,430):
+                c.paste(c.crop((0,y,W,y+90)),(o*2 if (y//430)%2 else -o*2,y))
+        return c
+TL=dict(whip=7,zoom=7,flash=4,paper=14,glitch=6)
+
+F1='v_163ff1ed.mp4'; GL='v_63977e6f.mp4'; EX='v_c33aeee7.mp4'; MA='v_dbce4631.mp4'; CO='v_6f74006a.mp4'; PR='v_44b4945b.mp4'
+R1='v_60b2e547.mp4'; R2='v_94ebb0ff.mp4'; JG='v_8cec80b9.mp4'
+def outro2(N=120):
+    base=Image.new('RGB',(W,H),(0,0,0)); add_footer(base)
+    a=textlayer('SE DISCUTE EL CLIMA, SE DECIDE EL FUTURO',100)
+    def g():
+        for i in range(N):
+            c=base.copy(); d=ImageDraw.Draw(c); p=ease(min(1,(i+1)/10)); z=2.0-p
+            L=a.resize((int(a.width*z),int(a.height*z)),Image.BILINEAR); c.paste(L,((W-L.width)//2,620-L.height//2),L)
+            if i>25: center(d,1080,'Seguimos en 2027',F(PB,66))
+            if i>40: center(d,1180,'@ute.ambiente',F(PB,56),fill=GREEN)
+            yield c
+    return (N,g,None,None)
+SEG=[
+ # gancho
+ V(MA,5,9),V(F1,17.8,9),V(EX,8.5,9),V(GL,2.2,9),V(PR,5,9),V(F1,30.4,9),V(CO,2,9),V(MA,13,9),
+ V(MA,9,60,title='UTE AMBIENTE 2026'),
+ # en la calle
+ V(EX,0.2,30,title='EN LA CALLE'),V(MA,4,30,cap='Marchamos'),V(EX,2.6,24),V(EX,6.2,24),V(EX,9.0,30),
+ V(EX,12.4,24),V(EX,14.6,24),V(CO,0.8,45,cap='Tomamos la palabra'),V(MA,17,24),
+ V(PR,3,45,title='LOS GLACIARES'),V(GL,1.6,30),V(GL,6.2,24),V(PR,12,30,cap='Defender los glaciares'),V(GL,33.6,24),V(GL,42,30),
+ Ph('f1_casa.png',(20,555,1062,1062),30,cap='Nos organizamos'),
+ # comunidad
+ V(F1,0.6,36,title='CON LA COMUNIDAD'),V(F1,2.6,24),V(JG,1.2,30,cap='Juegos ambientales'),V(F1,7.4,30),Ph('f3_taller.png',N=36,mode='pan'),
+ V(F1,10.6,30),V(F1,16.4,24),V(F1,18.4,30),Ph('f4_chicos.png',N=36,mode='pan',way=-1),V(F1,23.8,30,cap='Reutilizamos y creamos'),
+ V(F1,27.2,24),V(F1,30.2,30),V(F1,33.2,30,cap='La biblioteca también va'),V(F1,37.0,30),
+ # aulas y formacion
+ Ph('f6_escuela.png',N=45,title='EN LAS AULAS'),Ph('f2_jornada.png',(5,270,505,559),24,cap='Formación docente'),Ph('f2_jornada.png',(380,0,878,268),24),
+ Ph('f2_jornada.png',(508,270,1080,559),24),Ph('f1_casa.png',(20,0,650,553),30),Ph('f1_casa.png',(652,0,1062,553),30),Ph('f2_jornada.png',(0,0,378,268),24),Ph('f5_equipo.png',N=30),
+ # medios
+ V(R1,3.6,36,title='AL AIRE'),V(R2,0.1,36,cap='Llevamos el ambiente a la radio'),V(R1,5.2,30),
+ # campañas en rafaga
+ Pl('c01_planifiquemos.png',15,-4,title='CADA DEBATE'),Pl('c03_malvinas.png',12,4),Pl('c04_audiencia.png',9,-4),Pl('c05_feria.png',9,4),
+ Pl('c06_crisis.png',9,-4),Pl('c07_semana.png',9,4),Pl('c08_reciclado.png',9,-4),Pl('c09_julio.png',9,4),Pl('c10_extranjerizacion.png',9,-4),Pl('c11_cop31.png',24,0),
+ outro2()]
+ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-shortest','-c:v','libx264','-preset','medium','-crf','21','-maxrate','9M','-bufsize','18M','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart',S+'/UTE_AMBIENTE_resumen_2026_dinamico.mp4'],stdin=subprocess.PIPE)
+cycle=['whip','zoom','glitch','whip','flash','zoom']
+prev=None; ci=0; sheet=[]; total=0; title_layer=None; title_left=0; title_age=0; title_text=None
+for k,(N,g,cap,title) in enumerate(SEG):
+    hook=N<=9
+    if title: kind='paper' if k>8 else 'flash'
+    elif hook: kind='flash' if k%2==0 else 'glitch'
+    else: kind=cycle[ci%len(cycle)]; ci+=1
+    cl=caplayer(cap) if cap else None
+    if title:
+        title_text=title; title_age=0
+        title_layer=textlayer(title,128); title_left=60 if k==8 else 36
+    last=None
+    for i,fr in enumerate(g()):
+        c=fr
+        if i==0 and k==0: pass
+        L=TL[kind]
+        if prev is not None and i<L and N>=9: c=trans(kind,prev,c,(i+1)/(L+1))
+        elif not title and i<8 and not hook: c=punch(c,1+0.10*(1-ease(i/8)))
+        clean=c; c=c.copy()
+        if cl:
+            x=int(-W*(1-ease(min(1,i/7)))); c.paste(cl,(x,1430),cl)
+        if title_left>0:
+            p=ease(min(1,(title_age+1)/8)); z=2.4-1.4*p
+            T2=title_layer.resize((int(title_layer.width*z),int(title_layer.height*z)),Image.BILINEAR)
+            sh=int(14*math.sin(title_age*2.6)*max(0,1-title_age/16))
+            c.paste(T2,((W-T2.width)//2+sh,(330 if k>8 else 800)-T2.height//2),T2)
+            title_age+=1; title_left-=1
+        ff.stdin.write(c.tobytes()); total+=1; last=clean
+        if total%36==0: sheet.append(c.resize((135,240)))
+    prev=last
 ff.stdin.close(); ff.wait()
-s=Image.new('RGB',(216*8,384*((len(sheet)+7)//8)),'white')
-for i,im in enumerate(sheet): s.paste(im,((i%8)*216,(i//8)*384))
-s.save(S+'/work/frames.jpg'); print('rc',ff.returncode)
+s=Image.new('RGB',(135*10,240*((len(sheet)+9)//10)),'white')
+for i,im in enumerate(sheet): s.paste(im,((i%10)*135,(i//10)*240))
+s.save(S+'/work/frames2.jpg'); print('rc',ff.returncode,total/30)

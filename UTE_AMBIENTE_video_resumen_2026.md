@@ -26,3 +26,10 @@ reel/DZu9ZFIxnmg · reel/Dbv7u8IJzHz · reel/DfK0msHpNE2
 - Vía recomendada: descargarlos desde la propia cuenta @ute.ambiente (reel → ⋯ → Descargar, o exportar información desde el Centro de cuentas) y subirlos al chat o a una carpeta de Drive.
 - Canva: el diseño DAHWy_4JCso (reel de la feria, mp4) solo sirve en el primer tramo; después tiene material de un noticiero de TV.
 - Drive: no se identificaron los originales de los reels (hay videos de mayo en la carpeta "Pandurata" y de septiembre enviados por prensa gremial; no se abrieron).
+
+## v2 (dinámica) — reemplaza el montaje de la v1; lo anterior queda como referencia
+- Pedido del usuario: rápido y explosivo, priorizar videos sobre imágenes e imágenes con personas sobre las que no tienen.
+- 9:16, ~53 s, cortes de 0,3–1,5 s, transiciones (papel rasgado verde, barrido, zoom, destello, glitch), sin música.
+- Ejes: gancho · en la calle · glaciares · con la comunidad · en las aulas · al aire · ráfaga de campañas · cierre.
+- Material: 11 videos subidos al chat + 6 fotos + 10 placas. El script ahora es el de la v2.
+- El reel de Glaciares (export CapCut) tiene tramos con "Video or photo is deleted or moved": se evitaron.
