@@ -159,17 +159,39 @@ TL=dict(whip=7,zoom=7,flash=4,paper=14,glitch=6)
 
 F1='v_163ff1ed.mp4'; GL='v_63977e6f.mp4'; EX='v_c33aeee7.mp4'; MA='v_dbce4631.mp4'; CO='v_6f74006a.mp4'; PR='v_44b4945b.mp4'
 R1='v_60b2e547.mp4'; R2='v_94ebb0ff.mp4'; JG='v_8cec80b9.mp4'
-def outro2(N=120):
-    base=Image.new('RGB',(W,H),(0,0,0)); add_footer(base)
-    a=textlayer('SE DISCUTE EL CLIMA, SE DECIDE EL FUTURO',100)
-    def g():
-        for i in range(N):
-            c=base.copy(); d=ImageDraw.Draw(c); p=ease(min(1,(i+1)/10)); z=2.0-p
-            L=a.resize((int(a.width*z),int(a.height*z)),Image.BILINEAR); c.paste(L,((W-L.width)//2,620-L.height//2),L)
-            if i>25: center(d,1080,'Seguimos en 2027',F(PB,66))
-            if i>40: center(d,1180,'@ute.ambiente',F(PB,56),fill=GREEN)
+def outro2(N=135):
+    AM=(255,214,61); VB=(27,94,32)
+    def pennants(d,y):
+        cols=[AM,(41,171,226),(255,255,255),(236,72,120),GREEN,(255,140,40)]; n=12
+        yy=lambda u: y+240*(u/W)*(1-u/W)
+        d.line([(i,yy(i)) for i in range(0,W+1,20)],fill=(255,255,255),width=5)
+        for i in range(n):
+            x=i*W/n; d.polygon([(x+4,yy(x+4)),(x+W/n-4,yy(x+W/n-4)),(x+W/n/2,yy(x+W/n/2)+78)],fill=cols[i%6])
+    blocks=[]
+    for text,bg,fg,ang,yc in [('\u00a1ORGANIZADXS',GREEN,(255,255,255),2,480),('DEFENDEMOS',(255,255,255),(0,0,0),-2,685),('EL FUTURO!',VB,(255,255,255),2,890)]:
+        d0=ImageDraw.Draw(Image.new('L',(1,1))); size=126
+        while d0.textlength(text,font=F(RH,size))>940: size-=4
+        f=F(RH,size); tw=int(d0.textlength(text,font=f)); h=int(size*1.3)
+        L=Image.new('RGBA',(tw+70,h),bg+(255,)); ImageDraw.Draw(L).text(((tw+70)/2,h/2-4),text,font=f,fill=fg,anchor='mm')
+        blocks.append((L.rotate(ang,expand=True,resample=Image.BICUBIC),yc))
+    g=Image.new('L',(W,H),0); gd=ImageDraw.Draw(g)
+    for y in range(1100,H): gd.line([(0,y),(W,y)],fill=min(215,int((y-1100)*0.6)))
+    paper=footer.crop((0,footer.height-260,W,footer.height)); pmask=paper.convert('L').point(lambda v:255 if v>8 else 0)
+    def gen():
+        for i,c in enumerate(reader(MA,3,N,False)):
+            c=punch(ImageEnhance.Color(c).enhance(1.35),1.0+0.08*i/N)
+            d=ImageDraw.Draw(c); pennants(d,int(-200+260*ease(min(1,(i+1)/14))))
+            for k,(L,yc) in enumerate(blocks):
+                t=i-4-k*7
+                if t<0: continue
+                z=2.2-1.2*ease(min(1,(t+1)/7)); im=L.resize((int(L.width*z),int(L.height*z)),Image.BILINEAR)
+                c.paste(im,((W-im.width)//2,yc-im.height//2),im)
+            c.paste((0,0,0),(0,0),g)
+            if i>30:
+                d=ImageDraw.Draw(c); center(d,1450,'\u00a1Seguimos en 2027!',F(PB,66)); center(d,1545,'@ute.ambiente',F(PB,54))
+            c.paste(paper,(0,H-260),pmask)
             yield c
-    return (N,g,None,None)
+    return (N,gen,None,None)
 SEG=[
  # gancho
  V(MA,5,9),V(F1,17.8,9),V(EX,8.5,9),V(GL,2.2,9),V(PR,5,9),V(F1,30.4,9),V(CO,2,9),V(MA,13,9),

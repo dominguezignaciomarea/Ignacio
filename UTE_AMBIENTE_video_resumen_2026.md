@@ -37,3 +37,5 @@ reel/DZu9ZFIxnmg · reel/Dbv7u8IJzHz · reel/DfK0msHpNE2
 ## Ajustes v3 (31/12)
 - Eliminado "La biblioteca también va" y la toma del carrito.
 - Placa final a reemplazar por una más alegre y combativa: 3 opciones (A verde con banderines, B foto de marcha, C collage amarillo) pendientes de elección del usuario antes de renderizar.
+
+- Placa final elegida por el usuario: texto de la opción C sobre el fondo de la opción B (marcha en video). Aplicada; video de 52 s.
