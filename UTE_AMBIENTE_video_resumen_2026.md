@@ -52,3 +52,6 @@ reel/DZu9ZFIxnmg · reel/Dbv7u8IJzHz · reel/DfK0msHpNE2
 ## v7 (31/12)
 - Eliminados a pedido: selfie grupal (recorte de la foto de la jornada), y del video de la feria las tomas del animador con micrófono (seg. 18-20) y de la artista con globos (seg. 30-32), también en la ráfaga inicial. Duración 1:32.
 - Queda una toma del mismo animador en fila con el grupo (seg. 27-28): consultado al usuario.
+
+## v8 (31/12)
+- Sumadas 13 fotos/placas y 2 videos (audiencia pública en 7 cortes; "No me olvides"). Calles: marchas, afiches de Glaciares, audiencia. Talleres y formaciones: jornada CERA, placa de articulación, kermés y juegos. Cada debate: "No me olvides" y placa del 1%. Selfie de la marcha des-espejada. Duración 2:00.

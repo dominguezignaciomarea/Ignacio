@@ -199,23 +199,23 @@ SEG=[
  V(MA,9,60,title='UTE AMBIENTE 2026'),
  # en la calle
  V(EX,0.2,30,title='EN LAS CALLES'),V(MA,4,30),V(EX,2.6,24),V(EX,6.2,24),V(EX,9.0,30),
- V(EX,12.4,24),V(EX,14.6,24),V(CO,0.8,45),V(MA,17,24),
- V(GL,0.0,81),V(GL,3.0,48),V(GL,7.2,45),V(PR,3,30),V(GL,13.0,39),V(GL,17.0,48),V(GL,19.6,45),V(GL,26.0,45),V(GL,29.0,45),V(GL,31.2,45),V(GL,33.8,45),V(GL,37.8,45),V(PR,12,30),V(GL,39.8,45),V(GL,42.6,54),V(GL,58.2,54),
+ V(EX,12.4,24),V(EX,14.6,24),Ph('n5.jpg',N=42),V(CO,0.8,45),V(MA,17,24),
+ V(GL,0.0,81),V(GL,3.0,48),V(GL,7.2,45),Ph('n7.jpg',N=39,mode='pan'),Ph('n8.jpg',N=39),Ph('n9.jpg',N=36),V(PR,3,30),Ph('n1.jpg',N=30),Ph('n2.jpg',N=30),V(GL,13.0,39),V(GL,17.0,48),V(GL,19.6,45),V('w2.mp4',0.2,39),V('w2.mp4',5.8,30),V('w2.mp4',12.4,36),V('w2.mp4',14.8,39),V('w2.mp4',18.2,30),V('w2.mp4',21.6,39),V('w2.mp4',27.9,27),V(GL,26.0,45),V(GL,29.0,45),V(GL,31.2,45),V(GL,33.8,45),V(GL,37.8,45),V(PR,12,30),V(GL,39.8,45),V(GL,42.6,54),V(GL,58.2,54),
  Ph('f1_casa.png',(20,555,1062,1062),30),
  # comunidad
- V(F1,0.6,36,title='EN TALLERES Y FORMACIONES'),V(F1,2.6,24),V(JG,1.2,30),V(F1,7.4,30),Ph('f3_taller.png',N=36,mode='pan'),
- V(F1,10.6,30),V(F1,16.4,24),Ph('f4_chicos.png',N=36,mode='pan',way=-1),V(F1,23.8,30),
- V(F1,27.2,24),V(F1,37.0,30),
+ V(F1,0.6,36,title='EN TALLERES Y FORMACIONES'),V(F1,2.6,24),V(JG,1.2,30),V(F1,7.4,30),Ph('n12.jpg',N=36),Ph('n13.png',N=39),Ph('f3_taller.png',N=36,mode='pan'),
+ V(F1,10.6,30),V(F1,16.4,24),Ph('f4_chicos.png',N=36,mode='pan',way=-1),Ph('n11.jpg',N=30),V(F1,23.8,30),
+ V(F1,27.2,24),Ph('n10.jpg',N=30),V(F1,37.0,30),
  # aulas y formacion
  Ph('f6_escuela.png',N=45),
- Ph('f2_jornada.png',(5,270,505,559),24),Ph('f2_jornada.png',(380,0,878,268),24),
+ Ph('n3.jpg',N=33),Ph('n4.jpg',N=39),Ph('f2_jornada.png',(5,270,505,559),24),Ph('f2_jornada.png',(380,0,878,268),24),
  Ph('f2_jornada.png',(508,270,1080,559),24),Ph('f1_casa.png',(20,0,650,553),30),Ph('f1_casa.png',(652,0,1062,553),30),Ph('f5_equipo.png',N=30),
  # medios
  V(R1,3.6,36,title='EN LA RADIO'),V(R2,0.1,36),V(R1,4.8,30),
  V('v_ensen.mp4',3.4,30),V('v_ensen.mp4',43.4,30),V('v_ensen.mp4',61.0,30),V('v_ensen.mp4',106.4,30),
  # campañas en rafaga
  V('v_carla.mp4',2.0,45,fit=True),V('v_carla.mp4',44.0,30,fit=True),V('v_carla.mp4',116.0,45,fit=True),
- Pl('c01_planifiquemos.png',15,-4,title='EN CADA DEBATE'),Pl('c03_malvinas.png',12,4),Pl('c04_audiencia.png',9,-4),Pl('c05_feria.png',9,4),
+ Pl('c01_planifiquemos.png',15,-4,title='EN CADA DEBATE'),Pl('c03_malvinas.png',12,4),V('w1.mp4',0.5,39,fit=True),Pl('n6.jpg',36,-3),Pl('c04_audiencia.png',9,-4),Pl('c05_feria.png',9,4),
  Pl('c06_crisis.png',9,-4),Pl('c07_semana.png',9,4),Pl('c08_reciclado.png',9,-4),Pl('c09_julio.png',9,4),Pl('c10_extranjerizacion.png',9,-4),Pl('c11_cop31.png',24,0),
  outro2()]
 ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-shortest','-c:v','libx264','-preset','medium','-crf','23','-maxrate','5M','-bufsize','10M','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart',S+'/UTE_AMBIENTE_resumen_2026_dinamico.mp4'],stdin=subprocess.PIPE)
