@@ -198,27 +198,44 @@ SEG=[
  V(MA,5,9),V(F1,17.8,9),V(EX,8.5,9),V(GL,2.2,9),V(PR,5,9),V(F1,30.4,9),V(CO,2,9),V(MA,13,9),
  V(MA,9,60,title='UTE AMBIENTE 2026'),
  # en la calle
- V(EX,0.2,30,title='EN LA CALLE'),V(MA,4,30,cap='Marchamos'),V(EX,2.6,24),V(EX,6.2,24),V(EX,9.0,30),
- V(EX,12.4,24),V(EX,14.6,24),V(CO,0.8,45,cap='Tomamos la palabra'),V(MA,17,24),
- V(GL,0.0,81,title='LOS GLACIARES'),V(GL,3.0,48),V(GL,7.2,45),V(PR,3,30,cap='Defender los glaciares'),V(GL,13.0,39),V(GL,17.0,48),V(GL,19.6,45),V(GL,26.0,45),V(GL,29.0,45),V(GL,31.2,45),V(GL,33.8,45),V(GL,37.8,45),V(PR,12,30),V(GL,39.8,45),V(GL,42.6,54),V(GL,58.2,54),
- Ph('f1_casa.png',(20,555,1062,1062),30,cap='Nos organizamos'),
+ V(EX,0.2,30,title='EN LAS CALLES'),V(MA,4,30),V(EX,2.6,24),V(EX,6.2,24),V(EX,9.0,30),
+ V(EX,12.4,24),V(EX,14.6,24),V(CO,0.8,45),V(MA,17,24),
+ V(GL,0.0,81),V(GL,3.0,48),V(GL,7.2,45),V(PR,3,30),V(GL,13.0,39),V(GL,17.0,48),V(GL,19.6,45),V(GL,26.0,45),V(GL,29.0,45),V(GL,31.2,45),V(GL,33.8,45),V(GL,37.8,45),V(PR,12,30),V(GL,39.8,45),V(GL,42.6,54),V(GL,58.2,54),
+ Ph('f1_casa.png',(20,555,1062,1062),30),
  # comunidad
- V(F1,0.6,36,title='CON LA COMUNIDAD'),V(F1,2.6,24),V(JG,1.2,30,cap='Juegos ambientales'),V(F1,7.4,30),Ph('f3_taller.png',N=36,mode='pan'),
- V(F1,10.6,30),V(F1,16.4,24),V(F1,18.4,30),Ph('f4_chicos.png',N=36,mode='pan',way=-1),V(F1,23.8,30,cap='Reutilizamos y creamos'),
+ V(F1,0.6,36,title='EN TALLERES Y FORMACIONES'),V(F1,2.6,24),V(JG,1.2,30),V(F1,7.4,30),Ph('f3_taller.png',N=36,mode='pan'),
+ V(F1,10.6,30),V(F1,16.4,24),V(F1,18.4,30),Ph('f4_chicos.png',N=36,mode='pan',way=-1),V(F1,23.8,30),
  V(F1,27.2,24),V(F1,30.2,30),V(F1,37.0,30),
  # aulas y formacion
- Ph('f6_escuela.png',N=45,title='EN LAS AULAS'),V('v_ensen.mp4',3.4,30),V('v_ensen.mp4',43.4,30),V('v_ensen.mp4',61.0,30),V('v_ensen.mp4',106.4,30),
- Ph('f2_jornada.png',(5,270,505,559),24,cap='Formación docente'),Ph('f2_jornada.png',(380,0,878,268),24),
+ Ph('f6_escuela.png',N=45),
+ Ph('f2_jornada.png',(5,270,505,559),24),Ph('f2_jornada.png',(380,0,878,268),24),
  Ph('f2_jornada.png',(508,270,1080,559),24),Ph('f1_casa.png',(20,0,650,553),30),Ph('f1_casa.png',(652,0,1062,553),30),Ph('f2_jornada.png',(0,0,378,268),24),Ph('f5_equipo.png',N=30),
  # medios
- V(R1,3.6,36,title='AL AIRE'),V(R2,0.1,36,cap='Llevamos el ambiente a la radio'),V(R1,4.8,30),
+ V(R1,3.6,36,title='EN LA RADIO'),V(R2,0.1,36),V(R1,4.8,30),
+ V('v_ensen.mp4',3.4,30),V('v_ensen.mp4',43.4,30),V('v_ensen.mp4',61.0,30),V('v_ensen.mp4',106.4,30),
  # campañas en rafaga
- V('v_carla.mp4',2.0,45,title='RECICLADO',fit=True),V('v_carla.mp4',44.0,30,fit=True),V('v_carla.mp4',116.0,45,fit=True),
- Pl('c01_planifiquemos.png',15,-4,title='CADA DEBATE'),Pl('c03_malvinas.png',12,4),Pl('c04_audiencia.png',9,-4),Pl('c05_feria.png',9,4),
+ V('v_carla.mp4',2.0,45,fit=True),V('v_carla.mp4',44.0,30,fit=True),V('v_carla.mp4',116.0,45,fit=True),
+ Pl('c01_planifiquemos.png',15,-4,title='EN CADA DEBATE'),Pl('c03_malvinas.png',12,4),Pl('c04_audiencia.png',9,-4),Pl('c05_feria.png',9,4),
  Pl('c06_crisis.png',9,-4),Pl('c07_semana.png',9,4),Pl('c08_reciclado.png',9,-4),Pl('c09_julio.png',9,4),Pl('c10_extranjerizacion.png',9,-4),Pl('c11_cop31.png',24,0),
  outro2()]
 ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-shortest','-c:v','libx264','-preset','medium','-crf','23','-maxrate','5M','-bufsize','10M','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart',S+'/UTE_AMBIENTE_resumen_2026_dinamico.mp4'],stdin=subprocess.PIPE)
 cycle=['whip','zoom','glitch','whip','flash','zoom']
+exec(open(S+'/work/deco.py').read())
+tex=footer.crop((0,footer.height-55,W,footer.height))
+lx=(int(398*W/1080),footer.height-290,int(682*W/1080),footer.height)
+logo=footer.crop(lx).convert('RGBA'); logo.putalpha(fm.crop((lx[0],fm.height-290,lx[2],fm.height))); logo=logo
+_h=logo.convert('HSV').load(); _al=logo.getchannel('A'); _ap=_al.load()
+for _x in range(logo.width):
+    for _y in range(logo.height):
+        if _h[_x,_y][1]<60 and _h[_x,_y][2]>75: _ap[_x,_y]=0
+logo.putalpha(_al); logo=logo.crop(_al.getbbox())
+_b=Image.new('RGBA',(600,600),(0,0,0,0)); ImageDraw.Draw(_b).ellipse([0,0,599,599],fill=(255,255,255,255))
+_l=logo.resize((int(470*logo.width/max(logo.size)),int(470*logo.height/max(logo.size))),Image.LANCZOS)
+_b.alpha_composite(_l,((600-_l.width)//2,(600-_l.height)//2)); logo=_b.resize((136,136),Image.LANCZOS)
+# tramos de cada bloque para la barra de progreso
+starts=[i for i,x in enumerate(SEG) if x[3] in INFO]; bounds=starts+[len(SEG)-1]
+lens=[sum(SEG[j][0] for j in range(bounds[b],bounds[b+1])) for b in range(4)]
+sec=-1; secf=0; card=None
 prev=None; ci=0; sheet=[]; total=0; title_layer=None; title_left=0; title_age=0; title_text=None
 for k,(N,g,cap,title) in enumerate(SEG):
     hook=N<=9
@@ -228,7 +245,10 @@ for k,(N,g,cap,title) in enumerate(SEG):
     cl=caplayer(cap) if cap else None
     if title:
         title_text=title; title_age=0
-        title_layer=textlayer(title,128); title_left=60 if k==8 else 36
+        if title in INFO:
+            card=Card(title,RH,tex); sec=INFO[title][0]; secf=0; title_left=0
+        else:
+            title_layer=textlayer(title,128); title_left=60
     last=None
     for i,fr in enumerate(g()):
         c=fr
@@ -243,8 +263,14 @@ for k,(N,g,cap,title) in enumerate(SEG):
             p=ease(min(1,(title_age+1)/8)); z=2.4-1.4*p
             T2=title_layer.resize((int(title_layer.width*z),int(title_layer.height*z)),Image.BILINEAR)
             sh=int(14*math.sin(title_age*2.6)*max(0,1-title_age/16))
-            c.paste(T2,((W-T2.width)//2+sh,(330 if k>8 else 800)-T2.height//2),T2)
+            c.paste(T2,((W-T2.width)//2+sh,800-T2.height//2),T2)
             title_age+=1; title_left-=1
+        if sec>=0 and k<len(SEG)-1:
+            hud(c,sec,min(1,secf/lens[sec]),logo)
+            if card:
+                card.draw(c,secf,48)
+                if secf>=47: card=None
+            secf+=1
         ff.stdin.write(c.tobytes()); total+=1; last=clean
         if total%36==0: sheet.append(c.resize((135,240)))
     prev=last

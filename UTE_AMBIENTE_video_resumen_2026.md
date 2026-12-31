@@ -45,3 +45,6 @@ reel/DZu9ZFIxnmg · reel/Dbv7u8IJzHz · reel/DfK0msHpNE2
 - Muchos más cortes del reel de Glaciares (tramos limpios: 0-9,5 · 13-21 · 26-45 · 58-61 s).
 - Sumados 2 videos: "Sin cartoneras y cartoneros no hay reciclado" y "Enseñemos Educación Ambiental".
 - Evitar el segundo 104 del video de EA: muestra un link de grupo de WhatsApp.
+
+## v6 (31/12)
+- Sin carteles chicos. Cuatro títulos de bloque rediseñados (tarjeta de papel rasgado, ícono, hojas, subrayado, confeti, destellos), barra de avance de 4 tramos y logo en la esquina. Diseño en UTE_AMBIENTE_video_resumen_deco.py (se copia a work/deco.py para correr).
