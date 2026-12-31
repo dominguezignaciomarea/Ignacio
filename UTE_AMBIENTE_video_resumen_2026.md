@@ -20,3 +20,9 @@ Formato 9:16 (1080×1920), 30 fps, 50 s, sin música. Script: `UTE_AMBIENTE_vide
 reel/DU-4DEEkQLS (bajado) · p/DVT0shEkTYn · reel/DVb2bs0kU8U · reel/DWUl_Y_Eejd · reel/DWzRPx1ku0m
 reel/DW2ANv9hyyb · reel/DW7JxLJoPYW · reel/DXFgc0TET6c · p/DXKk2d9kSnP · reel/DXpooV4Pc0C
 reel/DZu9ZFIxnmg · reel/Dbv7u8IJzHz · reel/DfK0msHpNE2
+
+## Vías para conseguir los videos originales (31/12)
+- El usuario los marcó como importantísimos.
+- Vía recomendada: descargarlos desde la propia cuenta @ute.ambiente (reel → ⋯ → Descargar, o exportar información desde el Centro de cuentas) y subirlos al chat o a una carpeta de Drive.
+- Canva: el diseño DAHWy_4JCso (reel de la feria, mp4) solo sirve en el primer tramo; después tiene material de un noticiero de TV.
+- Drive: no se identificaron los originales de los reels (hay videos de mayo en la carpeta "Pandurata" y de septiembre enviados por prensa gremial; no se abrieron).
