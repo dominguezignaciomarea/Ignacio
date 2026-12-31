@@ -1,0 +1,22 @@
+# Video resumen 2026 — UTE AMBIENTE (v1)
+
+Formato 9:16 (1080×1920), 30 fps, 50 s, sin música. Script: `UTE_AMBIENTE_video_resumen_2026.py`
+(las fotos, el video y las placas exportadas no se guardan en el repo: hay fotos de menores).
+
+## Estructura
+1. Portada: "UTE AMBIENTE 2026 · Un año en defensa del ambiente" (fondo: reel DU-4DEEkQLS)
+2. En las aulas: Planifiquemos EA · 2 fotos · Malvinas · Semana del ambiente
+3. En defensa del territorio: Antártida · Glaciares · Argentina en venta
+4. Nos encontramos: 2 fotos · Feria artesanal docente · 2 fotos
+5. Frente a la crisis ambiental: Crisis civilizatoria · Reciclado · Julio sin plásticos · COP31
+6. Cierre: "Se discute el clima, se decide el futuro · Seguimos en 2027"
+
+## Pendiente
+- Bajar el resto de los posteos (AI Producer gratuito: 1 descarga por hora, 3 por día; 1 usada el 31/12).
+- Confirmar los textos de las fotos (se escribieron según lo que se ve en ellas).
+- Título elegido en la placa COP31: "Se discute el clima, se decide el futuro".
+
+## Links de Instagram enviados por el usuario
+reel/DU-4DEEkQLS (bajado) · p/DVT0shEkTYn · reel/DVb2bs0kU8U · reel/DWUl_Y_Eejd · reel/DWzRPx1ku0m
+reel/DW2ANv9hyyb · reel/DW7JxLJoPYW · reel/DXFgc0TET6c · p/DXKk2d9kSnP · reel/DXpooV4Pc0C
+reel/DZu9ZFIxnmg · reel/Dbv7u8IJzHz · reel/DfK0msHpNE2
