@@ -195,7 +195,7 @@ def outro2(N=135):
     return (N,gen,None,None)
 SEG=[
  # gancho
- V(MA,5,9),V(F1,17.8,9),V(EX,8.5,9),V(GL,2.2,9),V(PR,5,9),V(F1,30.4,9),V(CO,2,9),V(MA,13,9),
+ V(MA,5,9),V(F1,23.8,9),V(EX,8.5,9),V(GL,2.2,9),V(PR,5,9),V(F1,0.8,9),V(CO,2,9),V(MA,13,9),
  V(MA,9,60,title='UTE AMBIENTE 2026'),
  # en la calle
  V(EX,0.2,30,title='EN LAS CALLES'),V(MA,4,30),V(EX,2.6,24),V(EX,6.2,24),V(EX,9.0,30),
@@ -204,12 +204,12 @@ SEG=[
  Ph('f1_casa.png',(20,555,1062,1062),30),
  # comunidad
  V(F1,0.6,36,title='EN TALLERES Y FORMACIONES'),V(F1,2.6,24),V(JG,1.2,30),V(F1,7.4,30),Ph('f3_taller.png',N=36,mode='pan'),
- V(F1,10.6,30),V(F1,16.4,24),V(F1,18.4,30),Ph('f4_chicos.png',N=36,mode='pan',way=-1),V(F1,23.8,30),
- V(F1,27.2,24),V(F1,30.2,30),V(F1,37.0,30),
+ V(F1,10.6,30),V(F1,16.4,24),Ph('f4_chicos.png',N=36,mode='pan',way=-1),V(F1,23.8,30),
+ V(F1,27.2,24),V(F1,37.0,30),
  # aulas y formacion
  Ph('f6_escuela.png',N=45),
  Ph('f2_jornada.png',(5,270,505,559),24),Ph('f2_jornada.png',(380,0,878,268),24),
- Ph('f2_jornada.png',(508,270,1080,559),24),Ph('f1_casa.png',(20,0,650,553),30),Ph('f1_casa.png',(652,0,1062,553),30),Ph('f2_jornada.png',(0,0,378,268),24),Ph('f5_equipo.png',N=30),
+ Ph('f2_jornada.png',(508,270,1080,559),24),Ph('f1_casa.png',(20,0,650,553),30),Ph('f1_casa.png',(652,0,1062,553),30),Ph('f5_equipo.png',N=30),
  # medios
  V(R1,3.6,36,title='EN LA RADIO'),V(R2,0.1,36),V(R1,4.8,30),
  V('v_ensen.mp4',3.4,30),V('v_ensen.mp4',43.4,30),V('v_ensen.mp4',61.0,30),V('v_ensen.mp4',106.4,30),

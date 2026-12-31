@@ -48,3 +48,7 @@ reel/DZu9ZFIxnmg · reel/Dbv7u8IJzHz · reel/DfK0msHpNE2
 
 ## v6 (31/12)
 - Sin carteles chicos. Cuatro títulos de bloque rediseñados (tarjeta de papel rasgado, ícono, hojas, subrayado, confeti, destellos), barra de avance de 4 tramos y logo en la esquina. Diseño en UTE_AMBIENTE_video_resumen_deco.py (se copia a work/deco.py para correr).
+
+## v7 (31/12)
+- Eliminados a pedido: selfie grupal (recorte de la foto de la jornada), y del video de la feria las tomas del animador con micrófono (seg. 18-20) y de la artista con globos (seg. 30-32), también en la ráfaga inicial. Duración 1:32.
+- Queda una toma del mismo animador en fila con el grupo (seg. 27-28): consultado al usuario.
