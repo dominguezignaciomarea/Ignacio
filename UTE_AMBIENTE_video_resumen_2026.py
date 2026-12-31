@@ -228,6 +228,8 @@ _h=logo.convert('HSV').load(); _al=logo.getchannel('A'); _ap=_al.load()
 for _x in range(logo.width):
     for _y in range(logo.height):
         if _h[_x,_y][1]<60 and _h[_x,_y][2]>75: _ap[_x,_y]=0
+_xs=[x for x in range(logo.width) for y in range(logo.height) if _h[x,y][1]>150 and _h[x,y][2]>110 and _ap[x,y]]
+_d=ImageDraw.Draw(_al); _d.rectangle([0,0,min(_xs)-8,logo.height],fill=0); _d.rectangle([max(_xs)+8,0,logo.width,logo.height],fill=0)
 logo.putalpha(_al); logo=logo.crop(_al.getbbox())
 _b=Image.new('RGBA',(600,600),(0,0,0,0)); ImageDraw.Draw(_b).ellipse([0,0,599,599],fill=(255,255,255,255))
 _l=logo.resize((int(470*logo.width/max(logo.size)),int(470*logo.height/max(logo.size))),Image.LANCZOS)
