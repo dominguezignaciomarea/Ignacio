@@ -72,6 +72,7 @@ def reader(n,start,N,fit):
     p.stdout.close(); p.kill(); p.wait()
 # segmentos: (frames, generador, leyenda, titulo)
 def V(n,start,N=30,cap=None,title=None,fit=False):
+    if N>9 and n!='v_63977e6f.mp4': N+=15   # +0,5 s a cada toma de video (no al gancho)
     def g():
         for i,f in enumerate(reader(n,start,N,fit)): yield punch(f,1.0+0.03*i/N)
     return (N,g,cap,title)
@@ -199,22 +200,24 @@ SEG=[
  # en la calle
  V(EX,0.2,30,title='EN LA CALLE'),V(MA,4,30,cap='Marchamos'),V(EX,2.6,24),V(EX,6.2,24),V(EX,9.0,30),
  V(EX,12.4,24),V(EX,14.6,24),V(CO,0.8,45,cap='Tomamos la palabra'),V(MA,17,24),
- V(PR,3,45,title='LOS GLACIARES'),V(GL,1.6,30),V(GL,6.2,24),V(PR,12,30,cap='Defender los glaciares'),V(GL,33.6,24),V(GL,42,30),
+ V(GL,0.0,81,title='LOS GLACIARES'),V(GL,3.0,48),V(GL,7.2,45),V(PR,3,30,cap='Defender los glaciares'),V(GL,13.0,39),V(GL,17.0,48),V(GL,19.6,45),V(GL,26.0,45),V(GL,29.0,45),V(GL,31.2,45),V(GL,33.8,45),V(GL,37.8,45),V(PR,12,30),V(GL,39.8,45),V(GL,42.6,54),V(GL,58.2,54),
  Ph('f1_casa.png',(20,555,1062,1062),30,cap='Nos organizamos'),
  # comunidad
  V(F1,0.6,36,title='CON LA COMUNIDAD'),V(F1,2.6,24),V(JG,1.2,30,cap='Juegos ambientales'),V(F1,7.4,30),Ph('f3_taller.png',N=36,mode='pan'),
  V(F1,10.6,30),V(F1,16.4,24),V(F1,18.4,30),Ph('f4_chicos.png',N=36,mode='pan',way=-1),V(F1,23.8,30,cap='Reutilizamos y creamos'),
  V(F1,27.2,24),V(F1,30.2,30),V(F1,37.0,30),
  # aulas y formacion
- Ph('f6_escuela.png',N=45,title='EN LAS AULAS'),Ph('f2_jornada.png',(5,270,505,559),24,cap='Formación docente'),Ph('f2_jornada.png',(380,0,878,268),24),
+ Ph('f6_escuela.png',N=45,title='EN LAS AULAS'),V('v_ensen.mp4',3.4,30),V('v_ensen.mp4',43.4,30),V('v_ensen.mp4',61.0,30),V('v_ensen.mp4',106.4,30),
+ Ph('f2_jornada.png',(5,270,505,559),24,cap='Formación docente'),Ph('f2_jornada.png',(380,0,878,268),24),
  Ph('f2_jornada.png',(508,270,1080,559),24),Ph('f1_casa.png',(20,0,650,553),30),Ph('f1_casa.png',(652,0,1062,553),30),Ph('f2_jornada.png',(0,0,378,268),24),Ph('f5_equipo.png',N=30),
  # medios
- V(R1,3.6,36,title='AL AIRE'),V(R2,0.1,36,cap='Llevamos el ambiente a la radio'),V(R1,5.2,30),
+ V(R1,3.6,36,title='AL AIRE'),V(R2,0.1,36,cap='Llevamos el ambiente a la radio'),V(R1,4.8,30),
  # campañas en rafaga
+ V('v_carla.mp4',2.0,45,title='RECICLADO',fit=True),V('v_carla.mp4',44.0,30,fit=True),V('v_carla.mp4',116.0,45,fit=True),
  Pl('c01_planifiquemos.png',15,-4,title='CADA DEBATE'),Pl('c03_malvinas.png',12,4),Pl('c04_audiencia.png',9,-4),Pl('c05_feria.png',9,4),
  Pl('c06_crisis.png',9,-4),Pl('c07_semana.png',9,4),Pl('c08_reciclado.png',9,-4),Pl('c09_julio.png',9,4),Pl('c10_extranjerizacion.png',9,-4),Pl('c11_cop31.png',24,0),
  outro2()]
-ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-shortest','-c:v','libx264','-preset','medium','-crf','21','-maxrate','9M','-bufsize','18M','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart',S+'/UTE_AMBIENTE_resumen_2026_dinamico.mp4'],stdin=subprocess.PIPE)
+ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-shortest','-c:v','libx264','-preset','medium','-crf','23','-maxrate','5M','-bufsize','10M','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart',S+'/UTE_AMBIENTE_resumen_2026_dinamico.mp4'],stdin=subprocess.PIPE)
 cycle=['whip','zoom','glitch','whip','flash','zoom']
 prev=None; ci=0; sheet=[]; total=0; title_layer=None; title_left=0; title_age=0; title_text=None
 for k,(N,g,cap,title) in enumerate(SEG):

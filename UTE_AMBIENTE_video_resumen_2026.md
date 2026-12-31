@@ -39,3 +39,9 @@ reel/DZu9ZFIxnmg · reel/Dbv7u8IJzHz · reel/DfK0msHpNE2
 - Placa final a reemplazar por una más alegre y combativa: 3 opciones (A verde con banderines, B foto de marcha, C collage amarillo) pendientes de elección del usuario antes de renderizar.
 
 - Placa final elegida por el usuario: texto de la opción C sobre el fondo de la opción B (marcha en video). Aplicada; video de 52 s.
+
+## v4 (31/12)
+- +0,5 s en cada toma de video (no en fotos, placas ni gancho). ~96 s.
+- Muchos más cortes del reel de Glaciares (tramos limpios: 0-9,5 · 13-21 · 26-45 · 58-61 s).
+- Sumados 2 videos: "Sin cartoneras y cartoneros no hay reciclado" y "Enseñemos Educación Ambiental".
+- Evitar el segundo 104 del video de EA: muestra un link de grupo de WhatsApp.
