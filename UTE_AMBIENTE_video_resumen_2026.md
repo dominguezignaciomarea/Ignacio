@@ -33,3 +33,7 @@ reel/DZu9ZFIxnmg · reel/Dbv7u8IJzHz · reel/DfK0msHpNE2
 - Ejes: gancho · en la calle · glaciares · con la comunidad · en las aulas · al aire · ráfaga de campañas · cierre.
 - Material: 11 videos subidos al chat + 6 fotos + 10 placas. El script ahora es el de la v2.
 - El reel de Glaciares (export CapCut) tiene tramos con "Video or photo is deleted or moved": se evitaron.
+
+## Ajustes v3 (31/12)
+- Eliminado "La biblioteca también va" y la toma del carrito.
+- Placa final a reemplazar por una más alegre y combativa: 3 opciones (A verde con banderines, B foto de marcha, C collage amarillo) pendientes de elección del usuario antes de renderizar.

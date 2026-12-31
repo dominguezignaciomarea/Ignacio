@@ -182,7 +182,7 @@ SEG=[
  # comunidad
  V(F1,0.6,36,title='CON LA COMUNIDAD'),V(F1,2.6,24),V(JG,1.2,30,cap='Juegos ambientales'),V(F1,7.4,30),Ph('f3_taller.png',N=36,mode='pan'),
  V(F1,10.6,30),V(F1,16.4,24),V(F1,18.4,30),Ph('f4_chicos.png',N=36,mode='pan',way=-1),V(F1,23.8,30,cap='Reutilizamos y creamos'),
- V(F1,27.2,24),V(F1,30.2,30),V(F1,33.2,30,cap='La biblioteca también va'),V(F1,37.0,30),
+ V(F1,27.2,24),V(F1,30.2,30),V(F1,37.0,30),
  # aulas y formacion
  Ph('f6_escuela.png',N=45,title='EN LAS AULAS'),Ph('f2_jornada.png',(5,270,505,559),24,cap='Formación docente'),Ph('f2_jornada.png',(380,0,878,268),24),
  Ph('f2_jornada.png',(508,270,1080,559),24),Ph('f1_casa.png',(20,0,650,553),30),Ph('f1_casa.png',(652,0,1062,553),30),Ph('f2_jornada.png',(0,0,378,268),24),Ph('f5_equipo.png',N=30),
