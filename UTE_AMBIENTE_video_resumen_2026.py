@@ -208,7 +208,7 @@ SEG=[
  V(F1,27.2,24),Ph('n10.jpg',N=30),Ph('t1.png',N=42,mode='pan'),V(F1,37.0,30),
  # aulas y formacion
  Ph('f6_escuela.png',N=45),
- Ph('n3.jpg',N=33),Ph('n4.jpg',N=39),Ph('t2.png',N=39),Ph('t4.png',N=39),Ph('t3.png',N=45),Ph('t5.png',N=45),Ph('t6.png',N=45),Ph('t7.jpg',N=42),Ph('f2_jornada.png',(5,270,505,559),24),Ph('f2_jornada.png',(380,0,878,268),24),
+ Ph('n3.jpg',N=33),Ph('n4.jpg',N=39),Ph('t2.png',N=39),Ph('t4.png',N=39),Ph('t3.png',N=45),Ph('t5.png',N=45),Ph('t6.png',N=45),Pl('t7.jpg',42,0),Ph('f2_jornada.png',(5,270,505,559),24),Ph('f2_jornada.png',(380,0,878,268),24),
  Ph('f2_jornada.png',(508,270,1080,559),24),Ph('f1_casa.png',(20,0,650,553),30),Ph('f1_casa.png',(652,0,1062,553),30),Ph('f5_equipo.png',N=30),
  # medios
  V(R1,3.6,36,title='EN LA RADIO'),V(R2,0.1,36),V(R1,4.8,30),
