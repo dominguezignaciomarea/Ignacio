@@ -60,3 +60,7 @@ reel/DZu9ZFIxnmg · reel/Dbv7u8IJzHz · reel/DfK0msHpNE2
 - Música original generada por código (120 bpm, bombo y platillo; sin derechos de terceros) + efectos en cada bloque + frases de los videos con la música atenuada. Script: UTE_AMBIENTE_video_resumen_audio.py (correr después del render; mezcla con ffmpeg -c:v copy, loudnorm -14 LUFS).
 - Frases: reel Glaciares (0-13,7 · 29,6-38 · 51,7-55,2), audiencia (17,4-25,4), Enseñemos EA (109-117), cartoneros (99-104,4).
 - Transcripción hecha con faster-whisper small (Hugging Face).
+
+## v10 (31/12)
+- El usuario descarta el audio propio ("olvidate el audio"): se entrega la versión muda.
+- Sumadas 7 imágenes en Talleres y formaciones (kermés, charlas de articulación, encuentros, portada de Actualización Académica UTE/UNLZ).
